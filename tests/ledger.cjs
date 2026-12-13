@@ -2,8 +2,8 @@
 const legacy=require('./baseline.cjs'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const {audit,point,total,budget}=require('../src/ledger.js');
 const test=(n,x={})=>({...legacy.examples(0)[0],id:'事件'+n,ticket:'T'+n,play:'P'+n,clock:n*50,ad:'ABC'[n%3],channel:['平台','个人甲','个人乙'][n%3],
- duration:30,from:0,to:30,merchant:'商家甲',sku:'耳机',canon:'母版'+n,reviewed:true,authorized:true,visible:true,licensed:true,
- clickOK:true,payOK:true,mature:true,linkOK:true,link:'T0',first:true,orderSku:'耳机',orderOwner:'甲',originalOwner:'甲',refundOK:true,refundMatches:true,...x});
+ duration:30,from:0,to:30,merchant:'商家甲',sku:'跑鞋',canon:'母版'+n,reviewed:true,authorized:true,visible:true,licensed:true,
+ clickOK:true,payOK:true,mature:true,linkOK:true,link:'T0',first:true,orderSku:'跑鞋',orderOwner:'甲',originalOwner:'甲',refundOK:true,refundMatches:true,...x});
 const close=(x,y)=>assert.ok(Math.abs(x-y)<1e-8,x+' != '+y);
 const table=[['编号','合成输入','对比项','V0.6','提案参考算法','核对']];
 function compare(title,events,unit,measure,expected,after){
@@ -15,7 +15,7 @@ function compare(title,events,unit,measure,expected,after){
 const views=(r,q)=>q[0],sales=(r,q)=>q[2],clicks=(r,q)=>q[1],onlyA=r=>r[0].q[0];
 compare('30秒只看1秒',[test(0,{to:1})],'可计观看份',views,1,0);
 compare('同次接力三账号均申报全片',[0,1,2].map((i)=>test(i,{u:'甲乙丙'[i],owner:'甲乙丙'[i],ad:'A',canon:'同片',relay:true,play:'同播'})),'可计观看份上限',views,3,1);
-compare('耳机点击后只买音箱',[test(0,{click:true}),test(1,{order:'O',orderSku:'音箱',sku:'音箱',ad:'C'})],'有效首购数',sales,1,0);
+compare('跑鞋点击后只买背包',[test(0,{click:true}),test(1,{order:'O',orderSku:'背包',sku:'背包',ad:'C'})],'有效首购数',sales,1,0);
 compare('点击91天后才成交',[test(0,{click:true}),test(1,{order:'O',clock:91*86400})],'有效首购数',sales,1,0);
 compare('不匹配的买家回传同号退款',[test(0,{click:true,order:'O'}),test(1,{order:'O',refund:true,u:'乙',owner:'乙',orderOwner:'乙',d:'M2',refundMatches:false})],'应保留首购数',sales,0,1);
 compare('同一母版换编号重复参加分配',[test(0),test(1),test(2,{canon:'母版1',channel:'个人甲'})],'独立素材A份额',onlyA,1/3,1/2);
@@ -40,7 +40,7 @@ for(const base of [1,2,11,99,105,2222,999999,1000000,10000000000])for(const v of
  const x=budget([v,c,s],base,[1000,200,70],w);checks++;
  assert.equal(x.bill+x.unused,base);assert.equal(x.channel+x.dev+x.ops,x.bill);assert.equal(total(x.tiers),x.dev);assert.ok(x.ops>=0&&x.unused>=0);
 }
-const csv='\ufeff'+table.map(r=>r.map(t=>'"'+t+'"').join(',')).join('\r\n')+'\r\n';
+const csv='\ufeff'+table.map(r=>r.map(t=>'"'+t+'"').join(',')).join('\n')+'\n';
 const csvFile=path.join(__dirname,'ledger-cases.csv');
 if(process.argv.includes('--write'))fs.writeFileSync(csvFile,csv);
 else assert.equal(fs.readFileSync(csvFile,'utf8').replace(/\r/g,''),csv.replace(/\r/g,''));

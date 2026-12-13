@@ -53,14 +53,14 @@ check('观看去重、等分、三段加权',()=>{
   assert.equal(m.viewing([1,1,1]).charged,0);assert.throws(()=>m.viewing([31,1,2]));
 });
 check('商家、渠道、开发者与平台收支守恒',()=>{
-  const f=m.balance(),r=m.balance({expired:true});assert.equal(f.net,400000);
-  assert.equal(f.breakEven,16);assert.equal(f.gain,-150000);assert.equal(f.incrementalCpa,40000);
-  assert.equal(r.net,292000);assert.equal(r.gain,-42000);assert.equal(r.net,r.creditedDev+r.channel+r.ops);
+  const f=m.balance(),r=m.balance({expired:true});assert.equal(f.net,160000);
+  assert.equal(f.breakEven,16);assert.equal(f.gain,-60000);assert.equal(f.incrementalCpa,16000);
+  assert.equal(r.net,116800);assert.equal(r.gain,-16800);assert.equal(r.net,r.creditedDev+r.channel+r.ops);
   assert.equal(m.balance({added:0}).incrementalCpa,null);assert.throws(()=>m.balance({sales:150}));
 });
 check('效果奖独立复测，未通过则暂存',()=>{
-  assert.deepEqual(m.trial(108000).payouts,[64800,43200,0]);
-  assert.equal(m.trial(108000,[[500,800,700,470],[500,500,510,490]]).unallocated,108000);
+  assert.deepEqual(m.trial(43200).payouts,[25920,17280,0]);
+  assert.equal(m.trial(43200,[[500,800,700,470],[500,500,510,490]]).unallocated,43200);
 });
 check('统一 I/O 校验批次、超时、成本和答卷完整性',()=>{
   const q=s.makeTask(),a={batch:q.batch,miner:'M04',version:'v1',p:require('../miner-example.json')};

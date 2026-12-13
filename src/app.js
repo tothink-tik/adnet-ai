@@ -9,18 +9,18 @@
  const note=(v,alert=false)=>'<p class="notice'+(alert?' alert':'')+'">'+v+'</p>';
  let decisions,licensed,scene,mode,custom,record,replayed;
  const creative=[
-   ['commute','把喧闹留在车厢外','通勤降噪'],
-   ['home','听清每一层旋律','居家音质'],
-   ['travel','轻装出发，带上音乐','随身便携']
+   ['cushion','第一步，轻一点','慢跑缓震'],
+   ['breeze','跑出风，让脚呼吸','提速透气'],
+   ['grip','雨停了，出发吧','雨后抓地']
  ];
  function preview(k){
    const row=record?.estimates?.[k];
    let poster;
    if(!row||row.p===null){
-     poster='<img src="assets/headphones.png" alt="三款广告样稿"><div class="over"><small>暂停匹配</small><strong>等待有效评测</strong></div>';
+     poster='<img src="assets/runner.webp" alt="跑鞋商品图"><div class="over"><small>暂停匹配</small><strong>等待有效评测</strong></div>';
    }else{
      const [src,tag,category]=creative[k];
-     poster='<img src="assets/'+src+'.png" alt="'+category+'广告示意图"><span class="adflag">广告样稿　/　'+row.id+'</span>'+
+     poster='<img src="assets/'+(row.id==='B1'?'distance':src)+'.webp" alt="'+category+'广告示意图"><span class="adflag">广告样稿　/　'+row.id+'</span>'+
        '<div class="over"><small>'+category+'　'+(row.id===record.chosen?'本轮入选':'候选预览')+'</small><strong>'+tag+'</strong>'+
        '<span class="adnum">'+pct(row.p)+'<small>预测净首购率</small></span></div>';
    }
@@ -37,7 +37,7 @@
  all('[data-tab]').forEach(b=>b.onclick=()=>tab(b.dataset.tab));
  function review() {
    const batch=AdNet.shortlist(decisions);
-   $('auth').textContent=licensed?'耳机试投　已授权 3 / 3（模拟）':'选稿中　尚未授权';
+   $('auth').textContent=licensed?'跑鞋试投　已授权 3 / 3（模拟）':'选稿中　尚未授权';
    $('shortlist').textContent='已选 '+batch.selected.length+' / 3　已查看 '+batch.opened.length+' / 6';
    $('grant').disabled=!batch.ready||licensed;
    $('grant').textContent=licensed?'已模拟授权':'确认试投授权';
@@ -45,7 +45,7 @@
      const yes=batch.selected.find(v=>v.id[0]===key);
      const x=yes||batch.pending.find(v=>v.id[0]===key);
      if(!x)return '<div class="row"><strong>'+AdNet.styles[i]+'方向暂无候选。暂停并等待补稿。</strong></div>';
-     return '<div class="row gallery"><img alt="" src="assets/'+creative[i][0]+'.png"><div><h3>'+x.id+'　'+AdNet.styles[i]+'方向</h3><p>'+x.text+'</p></div>'+
+     return '<div class="row gallery"><img alt="" src="assets/'+(x.id==='B1'?'distance':creative[i][0])+'.webp"><div><h3>'+x.id+'　'+AdNet.styles[i]+'方向</h3><p>'+x.text+'</p></div>'+
        (yes?'<strong>'+(licensed?'已授权试投':'已保留')+'</strong>':'<div class="controls"><button data-no="'+x.id+'">拒绝并补选</button><button class="primary" data-yes="'+x.id+'">通过</button></div>')+'</div>';
    }).join('');
    $('progress').textContent=licensed?'样例批次已具备试投资格。重新选稿会取消当前模拟授权。':
@@ -69,7 +69,7 @@
    const r=record=AdNet.evaluate({mode,scene,custom,assets});
    const active=r.state==='ready';
    const reason=r.state==='frozen'?'复算结果不一致，冻结本轮权重，等待第三方复核。':'所有矿工都未超过基线。保留原版，本轮不更新权重。';
-   $('recommend').innerHTML=active?'<div class="picks">'+r.estimates.map((a,k)=>'<button data-preview="'+k+'" aria-label="预览'+a.id+' '+a.format+'" class="pick '+(a.id===r.chosen?'chosen':'')+'"><img alt="" src="assets/'+creative[k][0]+'.png"><span class="txt">'+a.id+'　'+a.format+'</span>'+(a.id===r.chosen?'<small>入选</small>':'<small></small>')+'<b>'+pct(a.p)+'</b></button>').join('')+'</div>':note(reason,true);
+   $('recommend').innerHTML=active?'<div class="picks">'+r.estimates.map((a,k)=>'<button data-preview="'+k+'" aria-label="预览'+a.id+' '+a.format+'" class="pick '+(a.id===r.chosen?'chosen':'')+'"><img alt="" src="assets/'+creative[k][0]+'.webp"><span class="txt">'+a.id+'　'+a.format+'</span>'+(a.id===r.chosen?'<small>入选</small>':'<small></small>')+'<b>'+pct(a.p)+'</b></button>').join('')+'</div>':note(reason,true);
    preview(r.estimates.findIndex(a=>a.id===r.chosen));
    all('[data-preview]').forEach(b=>b.onclick=()=>preview(+b.dataset.preview));
    const best=[...r.models].sort((a,b)=>b.weight-a.weight)[0];
@@ -95,7 +95,7 @@
  };
  const fields=(target,labels,prefix,max)=>$(target).innerHTML=labels.map((l,i)=>
    '<label>'+l+'<input required id="'+prefix+i+'" type="number" step="1" min="'+(prefix==='x'&&i===3?-max:0)+'" max="'+max+'"></label>').join('');
- fields('secs',['A 降噪（秒）','B 音质（秒）','C 便携（秒）'],'t',30);
+ fields('secs',['A 缓震（秒）','B 透气（秒）','C 抓地（秒）'],'t',30);
  fields('params',['有效观看份数','有效点击次数','归因净首购','假设新增人数','单客贡献毛利（元）'],'x',1000000);
  function watch(){
    try{
@@ -131,7 +131,7 @@
        table(['组别','初测净首购','复测净首购','每万账号增量','模拟效果奖'],['原版','A','B','C'].map((k,i)=>[k,t.rounds[0][i],t.rounds[1][i],i?t.stats[1][i-1].delta:'基准',i?yuan(t.payouts[i-1]):'—']));
    }catch(e){$('bill').textContent=e.message;$('trial').textContent='请先修正账单参数。';}
  }
- function normalBill(){[800,120,20,10,250].forEach((v,i)=>$('x'+i).value=v);$('expired').checked=false;bill();}
+ function normalBill(){[800,120,20,10,100].forEach((v,i)=>$('x'+i).value=v);$('expired').checked=false;bill();}
  $('params').oninput=bill;$('expired').onchange=bill;$('normalbill').onclick=normalBill;
  function reset(){
     decisions={A1:'approve',B1:'approve',C1:'approve'};licensed=true;scene=0;mode=$('mode').value='normal';

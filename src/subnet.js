@@ -1,8 +1,8 @@
 /* AdNet AI · reproducible local scoring engine. No keys, sockets or chain calls. */
 'use strict';
 const AdNet = (() => {
-  const scenes = ['通勤路上','居家听歌','出门旅行'];
-  const styles = ['降噪','音质','便携'];
+  const scenes = ['公园慢跑','节奏训练','雨后街道'];
+  const styles = ['缓震','透气','抓地'];
   const version = 'adnet.net-first.v1';
   const names = ['场景匹配','素材均值','过度自信'];
   const validP = p => typeof p === 'number' && Number.isFinite(p) && p >= 0 && p <= 1;
@@ -53,7 +53,7 @@ const AdNet = (() => {
   function makeTask(seed=731, assets=['A1','B1','C1']) {
     if(!Number.isInteger(seed)||seed<1||seed>999999||!Array.isArray(assets)||assets.length!==3||
       !assets.every((id,i)=>new RegExp('^'+'ABC'[i]+'[12]$').test(id)))throw Error('非法任务');
-    return {protocol:version,batch:'B'+seed+'-'+assets.join(''),scenes:['commute','home','travel'],
+    return {protocol:version,batch:'B'+seed+'-'+assets.join(''),scenes:['jog','tempo','rain'],
       assets:assets.slice(),deadline_ms:1000,cap_milli_cny:5};
   }
   function accept(task,reply,observed) {
@@ -119,14 +119,14 @@ const AdNet = (() => {
   }
   // One preview per type per round. Trigrams only detect suspected near-copies.
   const items=[
-    ['A1','在地铁车厢里切换降噪模式，车门提示音响起。'],
-    ['B1','唱片转动，镜头随贝斯、鼓点和人声依次切换。'],
-    ['C1','从背包侧袋取出折叠耳机，在登机前展开。'],
-    ['A2','站台上开启降噪，跟着音乐节奏走向车门。'],
-    ['B2','用一首现场录音，带听众辨认不同乐器的位置。'],
-    ['C2','周末行李称重，耳机折叠后放进夹克口袋。'],
-    ['A3','在地铁车厢里切换降噪模式，车门提示音响起！'],
-    ['B3','唱片转动，镜头随贝斯、鼓点和人声依次切换！']
+    ['A1','公园清晨，低机位拍下脚跟落地和泡棉中底形变。'],
+    ['B1','跑者沿街提速，远景展示由慢跑到节奏跑的变化。'],
+    ['C1','跟拍雨后街道转弯的脚步，定格外底与湿路接触。'],
+    ['A2','同一跑者慢跑一公里，镜头对比起跑和终点的步态。'],
+    ['B2','风掠过鞋面，微距展示透气网眼，再切到训练步频。'],
+    ['C2','城市路面由干转湿，特写鞋底纹路和转弯动作。'],
+    ['A3','公园清晨，低机位拍下脚跟落地和泡棉中底形变！'],
+    ['B3','跑者沿街提速，远景展示由慢跑到节奏跑的变化！']
   ];
   function screen(rows=items) {
     const grams=s=>{const v=s.replace(/[^\p{L}\p{N}]/gu,'');
@@ -155,6 +155,11 @@ const AdNet = (() => {
     }
     return {held,eligible:kept.length,pending,selected,opened,ready:selected.length===3};
   }
-  return {makeTask,accept,evaluate,losses,settleWeights,fit,sample,shortlist,screen,styles,scenes,validateGrid};
+  // A revision replaces the first entry for the participation tier.
+  function creditIds(works={}) {
+    return screen().kept.map(x=>x.id).filter(id=>!(id.endsWith('1')&&works[id]&&
+      works[id[0]+'2']?.parent===works[id].digest&&works[id].digest));
+  }
+  return {creditIds,makeTask,accept,evaluate,losses,settleWeights,fit,sample,shortlist,screen,styles,scenes,validateGrid};
 })();
 if(typeof module!=='undefined') module.exports=AdNet;

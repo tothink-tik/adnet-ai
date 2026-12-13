@@ -11,7 +11,7 @@ const Market=(()=>{
       if(!duration)return;
       records.push({id:'event'+i,ticket:'ticket'+i,play:'play'+i,clock:i*45,merchant:'商家甲',
         issuer:'合作方X',u:'anon01',owner:'anon01',d:'ephemeral1',canon:'ABC'[a],
-        channel:['平台','个人甲','个人乙'][a],sku:'耳机',duration:30,from:0,to:duration,
+        channel:['平台','个人甲','个人乙'][a],sku:'跑鞋',duration:30,from:0,to:duration,
         reviewed:true,certified:true,authorized:true,licensed:true,visible:true});
     }
     seconds.forEach((sec,a)=>event(a,sec));
@@ -22,12 +22,12 @@ const Market=(()=>{
       return {id:'ABC'[i],seconds:s,points:lib.total(portions.map(r=>r.points)),share:lib.total(portions.map(r=>r.q[0]))};
     })};
   }
-  function balance({views=800,clicks=120,sales=20,added=10,margin=250,expired=false}={}){
+  function balance({views=800,clicks=120,sales=20,added=10,margin=100,expired=false}={}){
     if(![views,clicks,sales,added,margin].every(Number.isSafeInteger)||
        Math.min(views,clicks,sales,margin)<0||[views,clicks,sales,margin].some(x=>x>1000000)||
        Math.abs(added)>1000000||sales>clicks)throw Error('各项请输入整数，成交不能超过有效点击。');
     if(added>sales)throw Error('本例只拆分已归因的首购，新增人数不能超过归因净首购。');
-    const b=lib.budget([views,clicks,sales]);
+    const b=lib.budget([views,clicks,sales],400000);
     const returned=expired?b.tiers[2]:0;
     const net=b.bill-returned;
     return {...b,returned,net,incrementalCpa:added>0?net/added:null,

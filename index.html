@@ -3,71 +3,55 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="color-scheme" content="light">
-<title>AdNet AI | 广告共创与分发子网</title><meta name="description" content="一场广告怎样从匿名共创走到验证和结算？与三种预测模型同台比较，在本地核对投放与奖励。">
-<link rel="stylesheet" href="src/style.css">
+<title>AdNet AI | 跑鞋广告共创机制演示</title>
+<meta name="description" content="领取跑鞋创作任务，限权送审，追踪试投与复测分成。">
+<script>if(['#review','#score','#settle'].includes(location.hash))location.replace('lab.html'+location.hash)</script>
+<link rel="stylesheet" href="src/desk.css">
+<link rel="stylesheet" href="src/studio.css">
+<link rel="stylesheet" href="src/jury.css">
+<link rel="stylesheet" href="src/creator.css">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
 </head>
 <body>
-<header><div class="shell mast"><a class="brand" href="index.html" aria-label="AdNet AI 首页"><svg viewBox="0 0 44 42" width="38" height="36" fill="none" aria-hidden="true"><path d="M4 35 20 6l17 29H23l-4-7" stroke="currentColor" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="38" cy="9" r="5" fill="#ee6a27"/></svg>AdNet<span>AI</span></a>
-<nav aria-label="原型主要功能">
-<button data-tab="review">创意共审</button><button data-tab="score" aria-current="page">矿工评测</button><button data-tab="settle">投放结算</button></nav>
-<div class="links"><a href="proposal.html">机制提案</a><a href="deck/AdNet-AI.pdf" target="_blank">路演稿<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a class="github" href="https://github.com/tothink-tik/adnet-ai" target="_blank" rel="noopener">GitHub <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a></div></div></header>
-<main class="shell">
-<div class="status"><div class="run"><b>本地模拟</b><span class="context">Bittensor 子网实验台</span></div><div class="actions"><span id="auth"></span><button id="reset" class="quiet">恢复样例</button></div></div>
-<div id="score" class="stage">
-<div class="intro">
-<div class="art" id="poster" aria-live="polite"></div>
-<div class="introtext">
- <div class="label">广告匹配</div>
- <h1>这个场景，哪条广告优先？</h1>
- <p>切换场景，比较三条广告的净首购概率。</p>
- <div class="toolbar" id="places" aria-label="选择展示场景">
-    <button data-scene="0" aria-pressed="true">通勤路上</button>
-    <button data-scene="1">居家听歌</button><button data-scene="2">出门旅行</button>
-   </div>
-   <div id="recommend" aria-live="polite"></div>
+<div id="story" hidden></div>
+<aside class="rail">
+  <a class="brand" href="#demo" aria-label="AdNet AI 首页"><svg viewBox="0 0 44 42" width="38" height="36" fill="none" aria-hidden="true"><path d="M4 35 20 6l17 29H23l-4-7" stroke="currentColor" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="38" cy="9" r="5" fill="#ee6a27"/></svg>AdNet<span>AI</span></a>
+  <div class="workspace"><div class="avatar" id="brandMark">跃</div><div><b id="brandName">跃迹运动</b><small id="role">广告主工作区</small></div></div>
+  <button type="button" class="tour" id="tour" data-act="nav" data-index="flow">完整机制演示</button>
+  <div class="sideTitle">工作区</div>
+  <nav id="menu" aria-label="切换工作区"></nav>
+  <div class="links" id="links"></div>
+  <div class="by">tothink-tik　/　JamieX35</div>
+</aside>
+<main>
+  <header class="top">
+    <div class="current"><span id="tag"></span><select id="campaigns" aria-label="切换广告活动"></select></div>
+    <div class="group">
+      <span class="demo">模拟环境</span><button class="mood" id="mood" data-act="theme" aria-label="切换深浅主题"></button>
+      <button class="outline" data-act="export" id="export">导出报表</button>
+      <button class="primary" data-act="create" id="create">新建广告</button>
+    </div>
+  </header>
+  <div class="pad">
+   <div id="titleBar"></div>
+   <div id="content"></div>
+   <footer><span>演示活动只保存在当前浏览器会话。使用模拟订单，不产生真实投放或扣费。</span><a href="proposal.html">查看计费规则</a></footer>
   </div>
-</div>
-<section class="ranks"><div class="title"><h2>矿工排名</h2>
-<div class="controls"><select id="mode" aria-label="模拟验证条件">
-<option value="normal">正常评测</option><option value="omit">M01 漏答一项</option>
-<option value="conflict">两次复算冲突</option><option value="flat">全员等于基线</option>
-</select><button id="receipt" class="hollow">导出评测记录</button></div></div>
-<div id="evaluations" aria-live="polite"></div>
-<details><summary>加入评测，提交我的 9 个概率值</summary>
-<p>从上到下依次为通勤、居家、旅行。各行按降噪、音质、便携填写概率，0.07 表示 7%。只接收九个数字。</p>
-<textarea id="custom" rows="3" spellcheck="false" aria-label="第四套预测结果">[0.070, 0.020, 0.015,
- 0.032, 0.055, 0.014,
- 0.028, 0.020, 0.047]</textarea>
-<div class="controls"><button class="primary" id="apply">加入评测</button><button id="remove">撤下 M04</button><span id="warn" role="alert"></span></div>
-</details>
-</section>
-</div>
-<div id="review" class="stage" hidden>
-<section><h1>商家只补选尚未通过的创意</h1>
-<p>八份模拟投稿中，两份近似稿转交复核。作者仅开放匿名摘要，原稿与模型参数留在团队手中。</p>
-<div class="title"><h2 id="shortlist"></h2><div class="controls"><button id="restart">重新选稿</button><button id="grant" class="primary">确认试投授权</button></div></div>
-<div id="previews"></div><p class="notice" id="progress" aria-live="polite"></p>
-<p>本次用中文字符片段相似度做初筛。预测只区分创意方向，同方向更换脚本不改变演示概率。近似只能触发复核，不直接判定抄袭。所有身份、授权与浏览上限均为本地模拟。</p>
-</section>
-</div>
-<div id="settle" class="stage" hidden>
-<section><h1>同一活动，一个账号最多计一份</h1><p>同一账号、同一活动，三条广告都是 30 秒。重复片段去重，通过门槛的广告按累计得分分这一份。</p>
-<div class="controls" id="viewPresets"><button data-view="normal">三段权重</button><button data-view="equal">两条各看三成</button><button data-view="repeat">第一条再看 100 次</button><button data-view="short">每条看 1 秒</button></div>
-<div class="inputs" id="secs"></div><div id="shares" aria-live="polite"></div>
-</section>
-<section><div class="title"><h2>商家值得再花这笔钱吗？</h2><button id="normalbill">恢复 4,000 元样例</button></div>
-<p>以下为整场活动的独立试算。预算 10,000 元，观看、点击、成交各占 10%、20%、70%，目标分别为 1,000 份、200 次、70 笔。</p>
-<div class="inputs" id="params"></div>
-<label class="check"><input id="expired" type="checkbox"> 约定期限已过，仍无合格团队，退回 90% 效果奖</label>
-<div id="bill" aria-live="polite"></div>
-<details><summary>如果有两组通过复测，效果奖怎么分？</summary><div id="trial"></div></details>
-</section>
-</div>
-<footer><a href="proposal.html">阅读完整机制提案</a><strong>tothink-tik 和 JamieX35</strong><span>未连接 Bittensor 测试网。模拟预测与结算均在本机完成。</span></footer>
 </main>
+<dialog id="modal" aria-label="活动操作"></dialog>
+<div id="toast" role="status" hidden></div>
 <script src="src/ledger.js"></script>
 <script src="src/subnet.js"></script>
 <script src="src/market.js"></script>
-<script src="src/app.js"></script>
-</body></html>
+<script src="src/campaign.js"></script>
+<script src="src/journey.js"></script>
+<script src="src/guide.js"></script>
+<script src="src/verdict.js"></script>
+<script src="src/round.js"></script>
+<script src="src/receipts.js"></script>
+<script src="src/jury.js"></script>
+<script src="src/creator.js"></script>
+<script src="src/story.js"></script>
+<script src="src/desk.js"></script>
+</body>
+</html>

@@ -15,9 +15,10 @@ function split(n,values){
 // 试点暂只采用一个签发方。每次计算只处理同一商家、同一活动和同一规则版本。
 // 按事件先后合并片段，独立的多人接力播放共同受该播放可核验进度上限约束。
 function audit(input){
- const rows=input.map((r,n)=>({...r,n,q:[0,0,0],points:0,seen:0,gate:false,why:'仅记录'})).sort((a,b)=>a.clock-b.clock||a.n-b.n);
+ // 输入可能包括上一次核验的结果。此轮从零重算，隔离记录不得沿用旧状态。
+ const rows=input.map((r,n)=>({...r,n,ok:false,delta:0,q:[0,0,0],points:0,seen:0,gate:false,why:'仅记录'})).sort((a,b)=>a.clock-b.clock||a.n-b.n);
  const events=new Set(),tickets=new Set(),occupied=new Set(),assets=new Map(),perUser=new Map();
- const relay=new Map(),clicks=new Map(),settled=new Set(),orders=new Set(),revoked=new Set();
+ const plays=new Map(),clicks=new Map(),settled=new Set(),orders=new Set(),revoked=new Set();
  const tag=(...x)=>JSON.stringify(x);
  for(const r of rows){
   if(!r.id||events.has(r.id)){r.why='事件重复或缺号';continue}
@@ -29,22 +30,19 @@ function audit(input){
   if(!assets.has(a))assets.set(a,{length:r.duration,parts:[],covered:new Set()});
   const g=assets.get(a);
   if(g.length!==r.duration){r.why='母版时长不符';continue}
-  if(r.relay){
-   if(!relay.has(r.play))relay.set(r.play,{length:r.duration,canon:r.canon,sec:new Set()});
-   const p=relay.get(r.play);
-   if(p.length!==r.duration||p.canon!==r.canon){r.why='接力凭据不一致';continue}
-  }
+  // 首条记录就登记播放时间轴，后续凭证换了账号时可以追溯限制所有参与者。
+  if(!plays.has(r.play))plays.set(r.play,{length:r.duration,canon:r.canon,first:r.u,shared:false,sec:new Set()});
+  const p=plays.get(r.play);
+  if(p.length!==r.duration||p.canon!==r.canon){r.why='接力凭据不一致';continue}
+  if(r.relay===true||p.first!==r.u)p.shared=true;
   const before=g.covered.size;
   for(let t=r.from;t<r.to;t++){
    const now=r.clock+t-r.from,slots=[tag('account',r.u,now),tag('play',r.play,now)];
    if(r.d)slots.push(tag('device',r.d,now));
    if(slots.some(x=>occupied.has(x)))continue;
    slots.forEach(x=>occupied.add(x));
-   if(r.relay){
-    const h=relay.get(r.play).sec;
-    if(h.has(t))continue;
-    h.add(t);
-   }
+   if(p.sec.has(t))continue;
+   p.sec.add(t);
    if(!g.covered.has(t)){g.covered.add(t);r.seen++}
   }
   r.ok=true;g.parts.push(r);
@@ -64,6 +62,7 @@ function audit(input){
   }
  }
  for(const r of rows){
+  r.relay=r.ok&&plays.get(r.play).shared;
   if(r.points){
    r.q[0]=r.points/perUser.get(r.u);
    if(r.relay)r.q[0]=Math.min(r.q[0],r.seen/r.duration);
