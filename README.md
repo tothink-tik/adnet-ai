@@ -4,7 +4,9 @@
 
 tothink-tik、JamieX35　　Bittensor Ideathon　　Build a Subnet
 
-[下载原型与源码](https://github.com/tothink-tik/adnet-ai/archive/refs/heads/ideathon-stage-20261213.zip)　 [六页演示 PDF](deck/AdNet-AI.pdf)　 [可编辑 PPTX](deck/AdNet-AI.pptx)
+[六模块参赛提案](submission/README.md)　 [提案 PDF](submission/AdNet-AI-Proposal.pdf)　 [观看 56 秒产品 Demo](https://raw.githack.com/tothink-tik/adnet-ai/ideathon-stage-20261213/demo.html)　 [直接操作 MVP](https://raw.githack.com/tothink-tik/adnet-ai/ideathon-stage-20261213/AdNet-AI-MVP.html)
+
+[下载原型与源码](https://github.com/tothink-tik/adnet-ai/archive/refs/heads/ideathon-stage-20261213.zip)　 [六页路演 PDF](deck/AdNet-AI.pdf)　 [可编辑 PPTX](deck/AdNet-AI.pptx)
 
 ![AdNet AI 广告共创、分发与验证子网](docs/home.png)
 
