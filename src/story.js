@@ -71,7 +71,7 @@ function mechanismStory({cash,icon}){
    </section>`;
  }
  function credits(){
-   return `<div class="subwrap netcredits"><span>AdNet AI　/　tothink-tik　+　JamieX35</span><div><a href="talk.html">机制讲稿</a><a href="deck/AdNet-AI.pdf">路演 PDF</a><a href="lab.html">模型实验室</a><a href="proposal.html">阅读提案</a><a href="https://github.com/tothink-tik/adnet-ai">GitHub ${up}</a></div></div>`;
+   return `<div class="subwrap netcredits"><span>AdNet AI　/　tothink-tik　+　JamieX35</span><div><a href="talk.html">机制讲稿</a><a href="deck/AdNet-AI.pptx">路演 PPTX</a><a href="lab.html">模型实验室</a><a href="proposal.html">阅读提案</a><a href="https://github.com/tothink-tik/adnet-ai">GitHub ${up}</a></div></div>`;
  }
  function overviewFigure(type){
 

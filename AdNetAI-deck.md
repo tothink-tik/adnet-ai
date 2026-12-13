@@ -2,7 +2,7 @@
 
 **tothink-tik 和 JamieX35**　/　Build a Subnet　/　3 分 40 秒，收尾并入第六页
 
-[提案](https://tothink-tik.github.io/adnet-ai/proposal.html)　[放映 PDF](https://tothink-tik.github.io/adnet-ai/deck/AdNet-AI.pdf)　[PowerPoint](https://tothink-tik.github.io/adnet-ai/deck/AdNet-AI.pptx)　[逐页提词与计时](https://tothink-tik.github.io/adnet-ai/talk.html)　[打开分发评审](https://tothink-tik.github.io/adnet-ai/#distribution)
+[提案](https://tothink-tik.github.io/adnet-ai/proposal.html)　[路演 PowerPoint](https://tothink-tik.github.io/adnet-ai/deck/AdNet-AI.pptx)　[备用 PDF](https://tothink-tik.github.io/adnet-ai/deck/AdNet-AI.pdf)　[逐页提词与计时](https://tothink-tik.github.io/adnet-ai/talk.html)　[打开分发评审](https://tothink-tik.github.io/adnet-ai/#distribution)
 
 所有订单、投放和分账均为模拟。独立团队盲审、校验题与跨团队复核属于试点计划。
 

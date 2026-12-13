@@ -4,7 +4,7 @@
 
 AI 可以快速生成许多广告。AdNet AI 让创作者公开竞稿、矿工按场景选片、验证者用售后订单检验推荐，帮品牌决定下一笔预算投给谁。
 
-[参赛交付页](https://tothink-tik.github.io/adnet-ai/delivery.html)　 [机制讲稿与计时](https://tothink-tik.github.io/adnet-ai/talk.html)　 [子网总览](https://tothink-tik.github.io/adnet-ai/#demo)　 [阅读图文提案](https://tothink-tik.github.io/adnet-ai/proposal.html)　 [路演 PDF](deck/AdNet-AI.pdf)　 [逐页讲稿与备用演示](AdNetAI-deck.md)　 [下载 PowerPoint](deck/AdNet-AI.pptx)　 [下载完整源码](https://github.com/tothink-tik/adnet-ai/archive/refs/heads/main.zip)
+[参赛交付页](https://tothink-tik.github.io/adnet-ai/delivery.html)　 [机制讲稿与计时](https://tothink-tik.github.io/adnet-ai/talk.html)　 [子网总览](https://tothink-tik.github.io/adnet-ai/#demo)　 [阅读图文提案](https://tothink-tik.github.io/adnet-ai/proposal.html)　 [路演 PowerPoint](deck/AdNet-AI.pptx)　 [逐页讲稿与备用演示](AdNetAI-deck.md)　 [备用 PDF](deck/AdNet-AI.pdf)　 [下载完整源码](https://github.com/tothink-tik/adnet-ai/archive/refs/heads/main.zip)
 
 > **当前进度**　共创评审、分发评审与奖金试算可在线体验。本地原型支持三个矿工和两路复算。提供 Bittensor 测试网适配代码，尚未联网登记节点或提交权重。所有投放、订单、画像授权及金额均为模拟。
 
