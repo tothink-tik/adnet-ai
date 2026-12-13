@@ -42,7 +42,7 @@ function makeJury({esc,icon,table,img,notify,cash,apply,studio,nav}){
    const gallery=ads.map((q,i)=>q?`<button class="mini ${i===chosen?'picked':''}" data-j="choose" data-value="${i}">${img(q)}<span>${q.id} · ${q.direction}<small>${q.approved?'已通过':'待审核'}</small></span></button>`:'<div class="mini">等待新稿</div>').join('');
    const accepted=a?.approved;
    const blocked=holding()&&chosen==='ABC'.indexOf(author.id[0]);
-   const intro=`<div class="jhead"><h2>跃迹 R1 · 选出三条试投广告</h2><small>${author?'共创稿已完成文案相似度初筛':'模型初筛 8 份，2 份相似稿待复核'}　/　已审 ${log.length} 份</small></div>`;
+   const intro=`<div class="jhead"><h2>样例任务 · 选出三条授权广告</h2><small>${author?'共创稿已完成文案相似度初筛':'文案初筛 8 份，2 份相似稿待复核'}　/　已审 ${log.length} 份</small></div>`;
    return intro+(author?`<div class="crbridge"><div><b>共创者 01　·　${author.id}　${holding()?'退回修改':base.choices[author.id]==='approve'?'通过':'本次投稿'}</b><small>已授权本轮　 /　摘要 ${esc(author.digest.slice(0,16))}…　 /　预览仅供评审</small></div>${b('creator',holding()?'回共创台修改':'我的作品 '+icon('arrow'),'','outline')}</div>`:'')+`<div class="duo">
     <div class="jart">${a?`<div class="poster">${img(a)}<div class="posttop"><span>广告　/　${a.id}</span>跃迹运动</div>
     <div class="copy"><small>R1　/　日常路跑　¥399</small><h2>${esc(a.title)}</h2><div>${esc(a.line)}</div></div></div>`:blocked?'<div class="panel">该方向保留修订席位，等待作者补交。</div>':'<div class="panel">该方向的两份稿件都已退回。请重新征集。</div>'}<div class="minirow">${gallery}</div></div>

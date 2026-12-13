@@ -1,0 +1,214 @@
+/* Subnet participation workspace. Its layout follows the available content width. */
+#content .co-lab{
+ --co-fg:#11151c;--co-card:#fff;--co-soft:#f4f5f7;--co-line:#e6e8eb;--co-dim:#626b78;--co-quiet:#74808e;
+ --co-mint:#acfacb;--co-violet:#8575ff;--co-purple:#5645c9;--co-lav:#efedff;--co-bg:#11151c;
+ --ink:var(--co-fg);--surface:var(--co-card);--muted:var(--co-dim);--border:var(--co-line);
+ --soft:var(--co-lav);--teal:var(--co-purple);--lime:var(--co-mint);
+ container:participant / inline-size; display:grid;grid-template-columns:minmax(0,1fr);gap:18px;
+ min-width:0;color:var(--co-fg);font-variant-numeric:tabular-nums;
+}
+[data-theme=dark] #content .co-lab{
+ --co-card:#1a2029;--co-soft:#252d37;--co-line:#333c49;--co-dim:#b4bdca;--co-quiet:#a2adbc;
+ --co-purple:#c4bbff;--co-lav:#322e51;--co-fg:#f8faff;
+}
+.co-lab :is(h1,h2,h3){font-weight:800;letter-spacing:-.035em;line-height:1.27}
+.co-lab :is(.co-head,.co-roles,.co-line,.co-kicker,.co-tag,.co-rules>div,.co-paylist>div,.co-meter,.co-stack>div,.co-choices,.co-est){display:flex;align-items:center}
+.co-lab :is(.co-head,.co-line){justify-content:space-between;gap:14px;flex-wrap:wrap}
+.co-lab .co-kicker,.co-lab .co-eyebrow{font-weight:650;line-height:1.3;color:var(--co-dim);letter-spacing:.045em;font-size:12px;margin-bottom:7px}
+.co-lab .co-kicker{font:700 11px/1.15 "Segoe UI",sans-serif;letter-spacing:.14em;gap:9px}
+.co-kicker i{background:var(--co-violet);width:18px;height:2px;transform:skewX(-24deg)}
+.co-lab .co-head h1{font-size:clamp(25px,2.6cqw,35px);letter-spacing:-.045em}
+.co-lab .co-roles{background:var(--co-card);padding:5px;gap:3px;border-radius:100px;box-shadow:0 3px 16px #10152907}
+#content .co-lab .co-roles button{border:0;min-height:39px;padding:9px 19px;gap:8px;background:transparent;color:var(--co-dim);font-size:14px;font-weight:650;border-radius:50px}
+#content .co-lab .co-roles button:hover{background:var(--co-soft);color:var(--co-fg)}
+#content .co-lab .co-roles button[aria-pressed=true]{background:var(--co-bg);color:white}
+#content .co-roles button[aria-pressed=true] svg{color:var(--co-mint)}
+[data-theme=dark] #content .co-lab .co-roles button[aria-pressed=true]{background:var(--co-mint);color:#11151c}
+[data-theme=dark] #content .co-roles button[aria-pressed=true] svg{color:inherit}
+.co-lab .co-banner{
+ position:relative;display:grid;align-items:center;isolation:isolate;overflow:hidden;min-height:clamp(154px,15.3cqw,205px);
+ color:white;border-radius:20px;background:var(--co-bg);padding:24px clamp(22px,3cqw,42px)
+}
+.co-lab .co-banner:before{
+ content:"";position:absolute;inset:0;z-index:-1;
+ background:linear-gradient(90deg,#10141b 2%,#10141b 27%,#10141bf2 37%,#10141b4a 63%,#12171e00 90%),
+ url("../assets/signal.webp") no-repeat right 48%/auto 209%;
+}
+.co-lab .co-tag{font-size:12px;font-weight:650;letter-spacing:.07em;gap:7px;color:var(--co-mint)}
+.co-tag i{height:7px;width:7px;background:var(--co-mint);border-radius:50%;box-shadow:0 0 0 4px #acfacb18}
+.co-lab .co-banner h2{font-size:clamp(24px,3cqw,39px);letter-spacing:-.04em;line-height:1.21;margin:9px 0 7px}
+.co-lab .co-banner p{color:#d4dbe5;margin:0;line-height:1.65;font-size:14px;max-width:65%}
+.co-lab .crnav{margin:0;align-items:center;border-bottom:1px solid var(--co-line)}
+.co-lab .crnav>small{padding-bottom:10px;font-weight:600;color:var(--co-dim)}
+.co-lab .crtabs{gap:26px}
+#content .co-lab .crtabs button{padding:5px 1px 13px;line-height:1.5;border-bottom-width:2px;min-height:38px;border-color:transparent;color:var(--co-dim);font-weight:600}
+#content .co-lab .crtabs button.sel{color:var(--co-fg);border-color:var(--co-violet);font-weight:750}
+#content .co-lab .crtabs button:hover{color:var(--co-purple)}
+.co-lab .co-duo,.co-lab .credit{display:grid;grid-template-columns:minmax(0,1.47fr) minmax(325px,1fr);gap:18px}
+.co-lab .co-sheet,.co-lab .panel{min-width:0;padding:clamp(20px,2.1cqw,30px);background:var(--co-card);border:0;border-radius:19px;box-shadow:0 3px 15px #12203305;overflow-wrap:anywhere}
+.co-lab .co-sheet{display:flex;flex-direction:column}
+.co-lab .co-sheet h2{font-size:clamp(19px,1.85cqw,24px)}
+.co-lab .co-sample{color:var(--co-purple);background:var(--co-lav);border-radius:50px;padding:5px 11px;white-space:nowrap;font-size:12px;font-weight:650}
+.co-lab .crlist{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:19px 0 0}
+#content .co-lab .crlist button{
+ display:grid;grid-template-columns:minmax(0,1fr);gap:10px;position:relative;align-content:start;overflow:hidden;white-space:normal;min-width:0;
+ border:1.5px solid transparent;border-radius:14px;background:var(--co-soft);color:var(--co-fg);padding:6px 6px 11px;text-align:left
+}
+#content .co-lab .crlist button:not(:disabled):hover{border-color:#ad9eff;transform:translateY(-2px)}
+#content .co-lab .crlist button.sel{background:var(--co-lav);border-color:var(--co-violet)}
+#content .co-lab .crlist button:disabled{opacity:.58}
+.co-lab .crlist img{width:100%;height:clamp(62px,6.25cqw,88px);object-fit:cover;border-radius:9px}
+.co-lab .crlist span{padding:0 6px;min-width:0}
+.co-lab .crlist span b{display:flex;align-items:center;gap:7px;font-size:14px;font-weight:700}
+.co-lab .crlist span em{font:700 12px/1.2 "Segoe UI",sans-serif;color:var(--co-quiet)}
+.co-lab .crlist .sel em{color:var(--co-purple)}
+.co-lab .crlist small{margin-top:3px;font-weight:450;color:var(--co-dim)}
+.co-lab .crlist i{padding:0;position:absolute;right:12px;top:12px;display:none}
+.co-lab .crlist .sel i{display:grid;place-items:center;color:#12151e;background:var(--co-mint);border-radius:50%;width:22px;height:22px;box-shadow:0 1px 6px #11151c33}
+.co-lab .crlist i svg{stroke-width:2.5;width:15px;height:15px}
+.co-lab .co-brief{font-size:14px;color:var(--co-fg);margin:15px 0 14px;line-height:1.6}
+.co-lab .co-bottom{margin-top:auto;padding-top:5px}
+#content .co-lab button.primary{border-radius:11px;background:#11151c;color:white;font-weight:650;min-height:44px;padding:10px 18px;gap:13px;border:none}
+#content .co-lab button.primary svg{color:var(--co-mint)}
+#content .co-lab button.primary:hover{background:#4033a2}
+[data-theme=dark] #content .co-lab button.primary{background:var(--co-mint);color:#11151c}
+[data-theme=dark] #content .co-lab button.primary svg{color:inherit}
+.co-lab .co-bottom .text{color:var(--co-dim)}
+.co-lab .co-pot .co-line{align-items:start}
+.co-lab .co-pot .co-line svg{color:var(--co-quiet)}
+.co-lab .co-total{font:750 clamp(38px,4.2cqw,52px)/1.18 "Segoe UI",Arial,sans-serif;letter-spacing:-.06em;margin:0 0 5px}
+.co-lab .co-meter{gap:4px;overflow:hidden;height:11px;border-radius:4px;margin:20px 0 11px}
+.co-meter i{height:100%;border-radius:2px}
+.co-meter i:nth-child(1),.co-paylist>div:nth-child(1) i{background:#54bc88;flex:1}
+.co-meter i:nth-child(2),.co-paylist>div:nth-child(2) i{background:var(--co-violet);flex:9}
+.co-meter i:nth-child(3),.co-paylist>div:nth-child(3) i{background:var(--co-fg);flex:90}
+.co-lab .co-paylist{margin-bottom:8px}
+.co-lab .co-paylist>div{gap:10px;padding:9px 0;font-size:14px}
+.co-lab .co-paylist>div i{width:9px;height:9px;border-radius:3px;flex:none}
+.co-lab .co-paylist>div b{color:var(--co-dim);font-size:13px;font-weight:550}
+.co-lab .co-paylist strong{margin-left:auto;font-size:16px;letter-spacing:-.02em}
+.co-lab .co-pot details{margin-top:auto;border-top:1px solid var(--co-line)}
+.co-lab .co-pot summary{font-size:13px;padding:13px 0 0}
+.co-lab .co-pot p,.co-lab .co-panel p{font-size:13px;line-height:1.7;color:var(--co-dim);margin:9px 0 0}
+.co-lab .co-rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:18px 0 16px;gap:18px}
+.co-lab .co-rules>div{gap:12px}
+.co-lab .co-rules>div>svg{width:39px;height:39px;padding:10px;color:var(--co-purple);background:var(--co-lav);border-radius:13px}
+.co-lab .co-rules small,.co-lab .co-stack small{display:block;margin-top:3px;font-size:12px}
+
+.co-lab .co-panel{background:var(--co-bg);color:white}
+.co-lab .co-panel :is(small,p,.co-eyebrow){color:#bcc6d4}
+.co-lab .co-panel .co-eyebrow{color:var(--co-mint)}
+.co-lab .co-stack{margin:15px 0}
+.co-lab .co-stack>div{gap:13px;padding:9px 0}
+.co-lab .co-stack img{width:74px;height:45px;border-radius:9px;object-fit:cover}
+.co-lab .co-probs{display:grid;grid-template-columns:1.1fr repeat(3,1fr);gap:11px;align-items:center;margin:10px 0 23px}
+.co-lab .co-probs>span{font-size:12px;color:var(--co-dim);font-weight:600}
+.co-lab .co-probs>span:not(:first-child){text-align:center}
+#content .co-lab .co-probs input{padding:10px 2px;width:100%;min-width:0;border:1px solid var(--co-line);background:var(--co-soft);border-radius:9px;font-size:16px;font-variant-numeric:tabular-nums;text-align:center;appearance:textfield;-moz-appearance:textfield}
+.co-lab .co-probs input::-webkit-inner-spin-button{appearance:none}
+.co-lab .co-modes,.co-lab .co-est{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin:12px 0 24px}
+.co-lab .co-modes button{display:grid;justify-content:stretch;align-content:start;padding:16px;gap:6px;text-align:left;font-size:15px;white-space:normal;background:var(--co-soft);border-color:transparent}
+.co-lab .co-modes button small{font-size:12px;font-weight:450}
+#content .co-lab .co-modes button.picked,#content .co-lab .co-choices button.picked{color:var(--co-purple);background:var(--co-lav);border-color:var(--co-violet)}
+.co-lab .co-report{scroll-margin:18px;outline:none}
+.co-lab .co-choices{gap:7px;flex-wrap:wrap;margin:16px 0 5px}
+.co-lab .co-choices button{font-size:13px;padding:7px 12px;min-height:36px}
+.co-lab .co-est{grid-template-columns:repeat(3,minmax(0,1fr));margin:12px 0}
+.co-lab .co-est>div{padding:15px 19px;border-radius:13px;background:var(--co-soft)}
+.co-lab .co-est>.co-best{background:var(--co-mint);color:#11151c}
+.co-lab .co-best small{color:#2d523e}
+.co-lab .co-est b{display:block;font-size:24px;letter-spacing:-.04em}
+.co-lab .co-scroll{max-width:100%;overflow:auto}
+.co-lab .co-scroll caption{text-align:left;padding:14px 0;color:var(--co-dim);font-size:13px}
+.co-lab .co-yours td{background:var(--co-lav);font-weight:600;color:var(--co-purple)}
+.co-lab .credit{grid-template-columns:minmax(0,.94fr) minmax(0,1.25fr)}
+.co-lab .credit>div{min-width:0}
+.co-lab .crposter{padding:25px;min-height:clamp(265px,24cqw,350px);gap:45px;border-radius:17px}
+.co-lab .crposter h2{font-size:clamp(22px,2.45cqw,31px)}
+.co-lab .crposter p{white-space:pre-line;font-size:14px}
+.co-lab .crform,.co-lab .crinfo{min-width:0}
+.co-lab .crform .line,.co-lab .crinfo .line{flex-wrap:wrap}
+.co-lab button:focus-visible,.co-lab input:focus-visible,.co-lab summary:focus-visible{outline:3px solid var(--co-violet);outline-offset:3px}
+@container participant (min-width:1260px){
+ .co-lab .co-banner:before{background-size:100% 100%,auto 215%}
+}
+@container participant (max-width:920px){
+ .co-lab .co-duo{grid-template-columns:minmax(0,1.4fr) minmax(295px,1fr);gap:14px}
+ .co-lab .crlist{gap:7px}
+ .co-lab .crlist span b{font-size:13px;gap:5px}
+ .co-lab .crlist span{padding:0 3px}
+ .co-lab .co-roles button{font-size:13px}
+ .co-lab .co-bottom{gap:8px}
+ .co-lab .co-meter{margin-top:20px}
+ .co-lab .co-rules>div{align-items:flex-start;gap:9px}
+ .co-lab .co-rules small{font-size:11px}
+ .co-lab .co-modes button{padding:12px}
+ .co-lab .co-probs{gap:7px}
+ .co-lab .co-banner:before{background-size:100% 100%,auto 190%}
+}
+@container participant (max-width:770px){
+ .co-lab .co-duo,.co-lab .credit{grid-template-columns:minmax(0,1fr)}
+ .co-lab .co-panel .co-stack{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+ .co-lab .co-panel .co-stack>div{align-items:flex-start;flex-direction:column;font-size:13px}
+ .co-lab .co-stack img{width:100%;height:70px}
+ .co-lab .co-rules{padding:5px 0 12px}
+ .co-lab .co-rules>div{display:grid;gap:7px}
+ .co-lab .co-banner:before{background-size:100% 100%,auto 157%;background-position:center,right -85px center}
+ #content .co-lab .co-roles button{padding:9px 13px;font-size:13px}
+ .co-lab .crlist img{height:82px}
+ .co-lab .crtabs{gap:17px}
+}
+@container participant (max-width:570px){
+ .co-lab .co-head{align-items:stretch;flex-direction:column;gap:15px}
+ .co-lab .co-kicker{font-size:10px}
+ #content .co-lab .co-roles button{padding:8px 5px;min-height:36px;flex:1;gap:6px}
+ #content .co-lab .co-roles button svg{height:16px;width:16px}
+ .co-lab .co-sheet,.co-lab .panel{padding:17px;border-radius:16px}
+ .co-lab .co-banner{padding:18px;min-height:148px;border-radius:16px}
+ .co-lab .co-banner:before{background:linear-gradient(90deg,#0f131bf7 4%,#10141bd6 48%,#11151c30 100%),url("../assets/signal.webp") right -113px center/auto 132% no-repeat}
+ .co-lab .co-banner h2{font-size:clamp(20px,5.9cqw,25px);margin-top:11px}
+ .co-lab .co-banner p{font-size:12px;max-width:77%;line-height:1.55}
+ .co-lab .co-tag{font-size:11px}
+ .co-lab .crtabs{gap:0;justify-content:space-between;flex:1}
+ .co-lab .crnav>small{display:none}
+ #content .co-lab .crtabs button{font-size:13px;padding:1px 1px 10px;min-height:34px}
+ .co-lab .crlist{margin-top:16px}
+ #content .co-lab .crlist button{padding:4px 4px 10px;gap:8px}
+ .co-lab .crlist button span b{font-size:13px;gap:4px;line-height:1.5}
+ .co-lab .crlist span em{font-size:11px}
+ .co-lab .crlist small{font-size:11px;margin-top:1px}
+ .co-lab .crlist .sel i{width:18px;height:18px;top:8px;right:8px}
+ .co-lab .crlist .sel i svg{width:13px;height:13px}
+ .co-lab .crlist img{height:clamp(54px,15cqw,70px)}
+ .co-lab .co-brief{font-size:13px}
+ #content .co-lab button.primary{padding:9px 12px;font-size:13px;gap:7px;min-height:42px}
+ .co-lab .co-bottom .text{font-size:12px;gap:4px}
+ .co-lab .co-line{gap:10px}
+ .co-lab .co-rules{grid-template-columns:1fr;gap:15px}
+ .co-lab .co-rules>div{display:flex;gap:12px}
+ .co-lab .co-rules small{font-size:12px}
+ .co-lab .co-probs{grid-template-columns:1.08fr repeat(3,minmax(0,1fr));gap:6px}
+ #content .co-lab .co-probs input{font-size:14px}
+ .co-lab .co-probs b,.co-lab .co-probs span{font-size:12px}
+ .co-lab .co-modes{gap:7px}
+ .co-lab .co-modes button{font-size:14px}
+ .co-lab .co-choices{gap:5px}
+ .co-lab .co-choices button{font-size:12px;flex:1;padding:6px 3px}
+ .co-lab .co-est{gap:6px}
+ .co-lab .co-est>div{padding:10px 7px}
+ .co-lab .co-est b{font-size:18px}
+ .co-lab .co-est small{font-size:11px}
+ .co-lab .co-scroll td,.co-lab .co-scroll th{font-size:12px;padding:9px 7px}
+ .co-lab .co-scroll caption{font-size:12px}
+ .co-lab .crposter{min-height:260px;padding:19px}
+}
+@container participant (max-width:340px){
+ .co-lab .crlist{grid-template-columns:1fr}
+ #content .co-lab .crlist button{grid-template-columns:59px auto;align-items:center;padding:5px}
+ .co-lab .crlist img{height:46px;width:59px}
+ .co-lab .crlist .sel i{top:18px;right:12px}
+ .co-lab .co-bottom .primary{width:100%}
+ .co-lab .co-modes button{padding:10px}
+ .co-lab .crtabs{gap:9px;flex-wrap:wrap}
+ #content .co-lab .crtabs button{font-size:12px}
+}

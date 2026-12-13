@@ -130,4 +130,7 @@ td,th{padding:12px 18px}th{background:#f3f6f4}.aside{font-size:14px;color:var(--
 .tiers b{display:block;font-size:30px;line-height:1.3;color:#076857}.tiers span{font-weight:650;font-size:15px}
 .tiers div>small{display:block;opacity:.86;font-size:14px;margin-top:4px}
 @media(max-width:590px){.tiers{grid-template-columns:1fr 1fr}.tiers div{padding:13px}.tiers div:last-child{grid-column:1/-1}.tiers b{font-size:26px}}
-
+.subnetLab{--green:#5948cf;--acid:#acfacb;--ink:#151a23;--night:#101721}
+.subnetLab header{background:#0a0e15;border-color:#2c3340}.subnetLab .mast .brand{color:white}.subnetLab .mast .brand :is(span,svg){color:#acfacb}
+.subnetLab .mast .links a,.subnetLab .mast nav button{color:#cbd3db}.subnetLab .mast nav button{background:transparent}.subnetLab .mast nav button[aria-current=page]{color:#acfacb;border-color:#acfacb}
+.subnetLab .mast .links a:hover{color:#acfacb}.subnetLab .mast nav button:hover{background:#ffffff10}

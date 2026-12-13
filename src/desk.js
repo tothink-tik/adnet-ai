@@ -21,7 +21,7 @@ const icon=id=>`<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stro
 ic.jury='<path d="M12 2 3 6v6q0 6 9 10 9-4 9-10V6zM8 12l3 3 5-6"/>';
 ic.creator='<path d="m15 5 4 4m-16 12 5-1L21 7l-4-4L4 16zM4 4v6m-3-3h6m11 7v7m-3-3h6"/>';
 ic.demo=ic.play;
-const menu={demo:'机制演示',creator:'共创工作区',jury:'子网评判',overview:'投放总览',creatives:'广告素材',channels:'投放渠道',bills:'费用账单',flow:'试投现场'};
+const menu={demo:'子网总览',creator:'共创工作区',jury:'子网验证台',overview:'投放总览',creatives:'广告素材',channels:'投放渠道',bills:'费用账单',flow:'试投现场'};
 const labels={review:'待审核',running:'模拟投放中',paused:'已暂停',capped:'已达上限',closed:'已结算'};
 const routes=['合作平台','个人推广'];
 let guided=null;
@@ -41,7 +41,18 @@ function notify(message){clearTimeout(timer);$('toast').textContent=message;$('t
 function save(){try{sessionStorage.setItem(key,JSON.stringify({list,at}));}catch{notify('浏览器存储空间不足，当前操作只在本页保留。');}}
 function open(content,kind=''){modal.className=kind;modal.innerHTML=btn('dismiss',icon('close')+'<span class="sr">关闭</span>','dismiss')+content;
  if(!modal.open)modal.showModal();modal.scrollTop=0;}
-function nav(to){const t=['demo','distribution','bonus'].indexOf(to);page=Object.hasOwn(menu,to)?to:'demo';if(location.protocol!=='file:')history.replaceState(null,'','#'+(t>=0?to:page));else if(location.hash!=='#'+(t>=0?to:page))location.hash=t>=0?to:page;paint();if(t>=0)story.select(t);window.scrollTo(0,0);}
+const reviewPages=['creative','distribution','bonus'];
+let reviewMode=reviewPages.indexOf(location.hash.slice(1));
+function nav(to){
+ reviewMode=reviewPages.indexOf(to);
+ page=Object.hasOwn(menu,to)?to:'demo';
+ const target=reviewMode>=0?to:page;
+ if(location.hash!=='#'+target){
+   if(location.protocol!=='file:')history.replaceState(null,'','#'+target);
+   else location.hash=target;
+ }
+ paint();window.scrollTo(0,0);
+}
 window.addEventListener('hashchange',()=>{const deep=location.hash.match(/^#flow-([1-7])$/);if(deep)guide.reset(+deep[1]-1);nav(deep?'flow':location.hash.slice(1));});
 const table=(heads,rows)=>`<div class="tbl"><table><thead><tr>${heads.map(t=>'<th>'+t+'</th>').join('')}</tr></thead><tbody>${rows.map(row=>'<tr>'+row.map((t,i)=>'<td data-h="'+heads[i]+'">'+t+'</td>').join('')+'</tr>').join('')}</tbody></table></div>`;
 function img(ad){
@@ -157,7 +168,12 @@ function theme(dark){
 try{theme(sessionStorage.getItem('adnet-theme')==='dark');}catch{theme(false);}
 function paint(){
  $('story').hidden=page!=='demo';document.body.dataset.page=page;
- if(page==='demo'){story.draw();return;}
+ const place=page==='demo'?(reviewPages[reviewMode]||'demo'):page;
+ document.body.dataset.place=place;
+ document.querySelectorAll('.subnav a').forEach(el=>{
+   if(el.dataset.place.split(' ').includes(place))el.setAttribute('aria-current','page');else el.removeAttribute('aria-current');
+ });
+ if(page==='demo'){story.select(reviewMode);return;}
  c=list[at];r=Campaign.report(c);
  const maker=page==='creator';
  if((maker||page==='jury')&&at!==0){at=0;c=list[0];r=Campaign.report(c);save();}
@@ -171,7 +187,7 @@ function paint(){
  $('tour').classList.toggle('active',page==='flow');
  $('campaigns').innerHTML=list.map((n,i)=>`<option value="${i}" ${at===i?'selected':''}>${esc(n.name)}</option>`).join('');
  document.querySelectorAll('#menu button').forEach(x=>x.classList.toggle('active',page===x.dataset.index));
- $('titleBar').innerHTML=`<div class="headline"><h1>${menu[page]}</h1>${maker?'<span class="chip">创作者 01</span>':page==='jury'?'<span class="chip">R1 · 独立评审</span>':page==='flow'?'<span class="chip">互动演示</span>':label()}</div><small>${esc(c.brand)}　/　${esc(c.product)}</small>`;
+ $('titleBar').innerHTML=`<div class="headline"><h1>${menu[page]}</h1>${maker?'<span class="chip">创作者 01</span>':page==='jury'?'<span class="chip">匿名评审 · 模拟批次</span>':page==='flow'?'<span class="chip">互动演示</span>':label()}</div><small>${c.preset?'模拟项目　 /　':''}${esc(c.brand)}　/　${esc(c.product)}</small>`;
  $('content').innerHTML=({creator:studio.render,overview,creatives,channels:channelsView,bills:billsView,flow:guide.render,jury:jury.render})[page]();
 }
 $('campaigns').onchange=e=>{at=Number(e.target.value);focus=0;save();nav('overview');};
@@ -285,5 +301,4 @@ document.addEventListener('click',e=>{
  }catch(err){notify(err.message);}
 });
 paint();
-if(page==='demo')story.select(Math.max(0,['#demo','#distribution','#bonus'].indexOf(location.hash)));
 })();

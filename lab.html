@@ -5,13 +5,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light">
 <title>AdNet AI | 模型与分账实验室</title><meta name="description" content="一场广告怎样从匿名共创走到验证和结算？与三种预测模型同台比较，在本地核对投放与奖励。">
+<link rel="icon" type="image/svg+xml" href="assets/mark.svg">
 <link rel="stylesheet" href="src/style.css">
 </head>
-<body>
-<header><div class="shell mast"><a class="brand" href="index.html" aria-label="AdNet AI 首页"><svg viewBox="0 0 44 42" width="38" height="36" fill="none" aria-hidden="true"><path d="M4 35 20 6l17 29H23l-4-7" stroke="currentColor" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="38" cy="9" r="5" fill="#ee6a27"/></svg>AdNet<span>AI</span></a>
+<body class="subnetLab">
+<header><div class="shell mast"><a class="brand" href="index.html" aria-label="AdNet AI 首页"><svg viewBox="0 0 40 40" width="36" height="36" aria-hidden="true"><g fill="currentColor"><path d="M20 1 39 11 20 21 1 11z"/><path d="m1 19 5-2.7 14 7.4 14-7.4 5 2.7-19 10z"/><path d="m1 27 5-2.7 14 7.4 14-7.4 5 2.7-19 10z"/></g></svg>AdNet<span>AI</span></a>
 <nav aria-label="原型主要功能">
 <button data-tab="review">创意共审</button><button data-tab="score" aria-current="page">矿工评测</button><button data-tab="settle">投放结算</button></nav>
-<div class="links"><a href="index.html">广告主中心</a><a href="proposal.html">机制提案</a><a href="deck/AdNet-AI.pdf" target="_blank">路演稿<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a class="github" href="https://github.com/tothink-tik/adnet-ai" target="_blank" rel="noopener">GitHub <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a></div></div></header>
+<div class="links"><a href="index.html">子网总览</a><a href="proposal.html">机制提案</a><a href="deck/AdNet-AI.pdf" target="_blank">路演稿<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a class="github" href="https://github.com/tothink-tik/adnet-ai" target="_blank" rel="noopener">GitHub <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a></div></div></header>
 <main class="shell">
 <div class="status"><div class="run"><b>本地模拟</b><span class="context">评分与分账实验室</span></div><div class="actions"><span id="auth"></span><button id="reset" class="quiet">恢复样例</button></div></div>
 <div id="score" class="stage">

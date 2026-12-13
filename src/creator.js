@@ -24,25 +24,117 @@ function createStudio({esc,icon,cash,img,nav,notify,enroll,release}){
    tab=t;save();if(document.body.dataset.page!=='creator')return;
    $('content').innerHTML=render();if(top)window.scrollTo(0,0);
  }
+ const roles=[['author','共创者','creator'],['miner','矿工','lab'],['reviewer','验证者','jury']];
+ const roleNames={author:'广告共创工作区',miner:'矿工工作区',reviewer:'验证者工作区'};
+ const directions=['缓震','透气','抓地'];
+ const trialAssets=['A1','B2','C1'];
+ const modes=[['normal','正常复算'],['omit','M01 漏答'],['conflict','复算冲突'],['flat','全员持平']];
+ const sampleGrid=[.070,.020,.015,.032,.055,.014,.028,.020,.047];
+ let role='author',scene=1,mode='normal',computing=false;
+ const values=sampleGrid.map(String),reports={miner:null,reviewer:null};
+ const percent=x=>(x*100).toFixed(2)+'%';
  function topBar(){
-  return `<div class="crnav"><div class="crtabs">${[['brief','任务广场'],['edit','创作台'],['mine','我的作品'],['income','收益明细']].map(([k,n])=>btn(k,n,k===tab?'sel':'')).join('')}</div><small>R1　/　${cls()}</small></div>`;
+   return `<header class="co-head">
+    <div><div class="co-kicker">ADNET AI <i></i> SUBNET</div><h1>${roleNames[role]}</h1></div>
+    <div class="co-roles" role="group" aria-label="切换参与角色">
+     ${roles.map(([id,name,ic])=>`<button type="button" data-cr="role" data-v="${id}" aria-pressed="${role===id}" ${computing?'disabled':''}>${icon(ic)}${name}</button>`).join('')}
+    </div>
+   </header>`;
+ }
+ function tabs(){
+   return `<div class="crnav"><div class="crtabs" role="group" aria-label="我的共创任务">${[['brief','任务简报'],['edit','创作台'],['mine','我的作品'],['income','收益明细']].map(([k,n])=>btn(k,n,k===tab?'sel':'')).join('')}</div><small>${cls()}</small></div>`;
+ }
+ function lead(kicker,title,subtitle){
+   return `<div class="co-banner"><div><span class="co-tag"><i></i>${kicker}</span>
+    <h2>${title}</h2><p>${subtitle}</p></div></div>`;
  }
  function home(){
   const k=s.k,b=brief[k],started=!!(s.draft||active());
-  return `<div class="crstage">
-   <div class="crcover"><img src="assets/runner.webp" alt="跃迹 R1 荧光黄跑鞋主视觉">
-   <div class="crtxt"><span class="crlive"><i></i>征集中　 /　跃迹运动</span>
-   <h2>跃迹 <em>R1</em><br>跑鞋广告共创</h2>
-   <div>¥399 日常路跑鞋　 ·　 30 秒信息流</div></div><span class="crindex">01 &nbsp; / &nbsp; RUNNING</span></div>
-   <article class="panel crbrief"><div class="line"><h2>选一个创作方向</h2><small>三选一</small></div>
-   <div class="crlist">${brief.map(([name,scene],i)=>btn('pick',`<img src="${pic(i)}" alt=""><span><b>${name}</b><small>${scene}</small></span><i>${i===k?icon('check'):''}</i>`,i===k?'sel':'',i)).join('')}</div>
-   <p>${b[2]}</p>
-   ${btn(started?s.draft?'edit':'mine':'take',(started?s.draft?'继续创作':'查看我的作品':'领取「'+b[0]+'」任务')+icon('arrow'),'primary')}</article>
-   </div>
-   <article class="panel crmoney"><div class="line"><h2>这次创作能拿到多少？</h2><small>广告费 ¥1,600 × 30%　·　示例奖池</small></div>
-    <div class="crsplit">${money.map((n,i)=>`<div><b>${pct[i]}%</b><div><strong>${n}　${cash([480,4320,43200][i])}</strong><small>${['合格创作者均分，改稿只计一次','三个入选方向平分，须有试投授权','按两轮达标后的新增首购贡献分配'][i]}</small></div></div>`).join('')}</div>
-    <small>各项为全体共创者共享的金额。每笔分成随核验广告费变化，预测分不直接折现。</small>
+  const action=s.draft?'edit':s.award?'income':active()?'mine':'take';
+  const actionLabel={take:'领取「'+b[0]+'」任务',edit:'继续创作',mine:'查看我的作品',income:'核对我的分成'}[action];
+  return `<div class="co-duo">
+   <article class="co-sheet">
+    <div class="co-line"><div><div class="co-eyebrow">创意方向 · 三选一</div><h2>跃迹 R1 日常跑鞋</h2></div><span class="co-sample">试投样例</span></div>
+    <div class="crlist" role="group" aria-label="选择创作方向">${brief.map(([name,scene,description],i)=>`<button type="button" data-cr="pick" data-v="${i}" aria-pressed="${i===k}" class="${i===k?'sel':''}" ${started&&i!==k?'disabled':''}>
+     <img src="${pic(i)}" alt=""><span><b><em>${'ABC'[i]}</em>${name}</b><small>${scene}</small></span><i>${i===k?icon('check'):''}</i></button>`).join('')}</div>
+    <p class="co-brief">${b[2]}</p>
+    <div class="co-line co-bottom">${btn(action,actionLabel+icon('arrow'),'primary')}
+     ${btn('jury','评判台 '+icon('launch'),'text')}</div>
+   </article>
+   <aside class="co-sheet co-pot">
+     <div class="co-line"><div class="co-eyebrow">开发者奖池 · 模拟</div>${icon('bills')}</div>
+     <div class="co-total">${cash(48000)}</div>
+     <small>核验广告费 ¥1,600 × 30%　·　合格团队共享</small>
+     <div class="co-meter" aria-hidden="true"><i></i><i></i><i></i></div>
+     <div class="co-paylist">${money.map((n,i)=>`<div><i></i><span>${n}</span><b>${pct[i]}%</b><strong>${cash([480,4320,43200][i])}</strong></div>`).join('')}</div>
+     <details><summary>我能分到多少？</summary><p>共创奖由合格作者均分，同一作者的改稿只计一次。首批奖由三个获授权方向平分，效果奖按两轮达标后的新增净首购分配。没有达标者时先暂存。</p></details>
+   </aside>
+  </div>
+  <div class="co-rules">
+    <div>${icon('jury')}<div><b>70 分入围</b><small>卖点 40% · 场景 30% · 创意 30%</small></div></div>
+    <div>${icon('creator')}<div><b>仅授权本次试投</b><small>按版本留存摘要，原件由你保留</small></div></div>
+    <div>${icon('lab')}<div><b>推荐与奖金分开</b><small>模型预测选片，独立复测判奖</small></div></div>
+  </div>`;
+ }
+ function roleResult(){
+   const r=reports[role];
+   if(!r)return '';
+   const selected=Verdict.select(r,scene),chosen=selected.chosen;
+   const heading=r.state==='frozen'?'复核冲突，已冻结本轮':r.state==='baseline'?'无人优于基线，保留原版':'场景推荐　'+chosen+' · '+directions[trialAssets.indexOf(chosen)];
+   const score=x=>Number.isFinite(x)?x.toFixed(7):'—';
+   return `<article class="co-sheet co-report" id="coReport" tabindex="-1">
+     <div class="co-line"><h2>${heading}</h2><small>${esc(r.task.batch)} · ${r.transport==='ipc'?'本机 IPC':r.transport==='worker'?'浏览器线程':'单页试算'}</small></div>
+     <div class="co-choices" role="group" aria-label="切换展示场景">${AdNet.scenes.map((t,i)=>btn('scenario',esc(t),i===scene?'picked':'',i)).join('')}</div>
+     ${chosen?`<div class="co-est">${selected.values.map((x,i)=>`<div class="${x.id===chosen?'co-best':''}"><small>${x.id} · ${directions[i]}</small><b>${percent(x.p)}</b></div>`).join('')}</div>`:''}
+     <div class="co-scroll"><table><caption>${r.heldOutRows.toLocaleString('zh-CN')} 条留出样本 · 基线误差 ${score(r.baseline)}</caption>
+     <thead><tr><th>矿工</th><th>有效项</th><th>V01 误差</th><th>V02 复算</th><th>权重</th></tr></thead>
+     <tbody>${r.models.map(m=>`<tr class="${m.id==='M04'?'co-yours':''}"><td>${esc(m.id)}${m.id==='M04'?' · 我的答卷':''}</td><td>${m.covered}/9</td><td>${score(m.loss)}</td><td>${score(m.recheck)}</td><td>${percent(m.weight)}</td></tr>`).join('')}</tbody></table></div>
+     <p>${r.state==='frozen'?'验证者的误差记录不一致。本轮不启用新权重，请恢复正常复算后再核对。':'数值越小，预测误差越低。合格且优于基线的模型按误差改善幅度分得权重。上方为独立模拟结果，不改变创作者的分成。'}</p>
    </article>`;
+ }
+ function participate(){
+   const miner=role==='miner';
+   const action=miner?'提交九项预测':'运行双重复核';
+   const left=miner?`<div class="co-line"><h2>M04 · 我的预测</h2>${btn('example','重填示例','text','',computing)}</div>
+    <p>按场景填写各版的净首购概率，0.07 表示 7%。每格独立，无需合计为 1。</p>
+    <form id="coForecast" class="co-probs">
+     <span>展示场景</span>${trialAssets.map((id,i)=>`<span>${id} ${directions[i]}</span>`).join('')}
+     ${AdNet.scenes.map((name,j)=>`<b>${esc(name)}</b>${directions.map((t,i)=>`<input required type="number" step="any" min="0" max="1" inputmode="decimal" name="p${3*j+i}" value="${esc(values[3*j+i])}" aria-label="${esc(name)} ${t} 首购概率" ${computing?'disabled':''}>`).join('')}`).join('')}
+    </form>`:
+   `<div class="co-line"><h2>交叉复核</h2><span class="co-sample">V01 + V02</span></div>
+    <p>V01 对每条展示计算预测误差，V02 分组重算同一批记录。切换条件，查看哪一轮可以更新推荐。</p>
+    <div class="co-modes" role="group" aria-label="选择复核情境">${modes.map(([id,t],i)=>btn('condition',`<b>${t}</b><small>${['按完整答卷评分','漏答者不参与加权','两份结果不一致','所有模型等于基线'][i]}</small>`,mode===id?'picked':'',id,computing)).join('')}</div>`;
+   return `<div class="co-duo co-eval">
+     <article class="co-sheet">${left}
+      <div class="co-line co-bottom">${btn('run',computing?'正在核验…':action+icon('arrow'),'primary','',computing)}${btn('jury','完整评判台 '+icon('launch'),'text')}</div></article>
+     <aside class="co-sheet co-panel">
+      <div class="co-eyebrow">独立试算　/　合成数据</div><h2>跃迹 R1 · 试投样例</h2>
+      <div class="co-stack">${brief.map(([name,scene],i)=>`<div><img src="${pic(i)}" alt=""><div><b>${trialAssets[i]}　${name}</b><small>${scene}</small></div></div>`).join('')}</div>
+      <small>固定种子 731　·　3 个场景 × 3 份素材</small>
+      <p>${miner?'预填一份可修改的示例答卷。提交后与三名内置矿工同批评分。':'每位矿工须交齐九个概率，复算不一致则冻结本轮。'}这组试算不提交链上权重，也不会给真实商家投放。</p>
+     </aside>
+    </div>${roleResult()}`;
+ }
+ async function runSample(){
+   let custom=null;
+   if(role==='miner'){
+     const form=$('coForecast');if(!form||!form.reportValidity())return;
+     custom=AdNet.validateGrid(values.map(Number));
+   }
+   const who=role;
+   computing=true;reports[who]=null;show(tab,false);
+   try{
+     const r=await Rounds.run({assets:trialAssets.slice(),scene,seed:731,mode:who==='miner'?'normal':mode,custom});
+     if(r.state==='ready')Verdict.replay(r);
+     reports[who]=r;
+   }finally{
+     computing=false;
+     if(document.body.dataset.page==='creator'&&role===who){
+       show(tab,false);
+       const report=$('coReport');
+       if(report){report.focus({preventScroll:true});report.scrollIntoView({block:'nearest'});}
+     }
+   }
  }
  function start(){
    if(s.draft||active()&&(!active().review||active().review.passed||s.works.length>1))return show(s.draft?'edit':'mine');
@@ -65,7 +157,7 @@ function createStudio({esc,icon,cash,img,nav,notify,enroll,release}){
  }
  function edit(){
    const w=s.draft;
-   if(!w)return empty(active()?'这份作品已经送审':'先挑一个跑鞋卖点',active()?'查看评审进度':'去选任务',active()?'mine':'brief');
+   if(!w)return empty(active()?'这份作品已经送审':'先选择一个创意方向',active()?'查看评审进度':'去选任务',active()?'mine':'brief');
    return `<div class="credit"><div>${poster(w)}<p class="why">${w.parent?'上一版反馈　'+feedback(active()):brief[s.k][2]}</p>
    <small>审稿人只看带标识的预览。图片在本机生成缩略图，源文件不上传。预览标识不能杜绝截图。</small></div>
    <article class="panel crform"><div class="line"><h2>${w.id}　${brief[s.k][0]}</h2>${btn('save','保存草稿','text')}</div>
@@ -89,7 +181,7 @@ function createStudio({esc,icon,cash,img,nav,notify,enroll,release}){
 
  function mine(){
    const w=active();
-   if(!w)return s.draft?empty('已保存一份草稿','继续编辑','edit'):empty('还没有作品','领取跑鞋任务','brief');
+   if(!w)return s.draft?empty('已保存一份草稿','继续编辑','edit'):empty('还没有作品','选择试投任务','brief');
    const r=w.review;
    return `<div class="credit"><div>${poster(w)}</div>
     <article class="panel crinfo"><div class="line"><h2>${w.id}　${brief[s.k][0]}</h2><span class="chip">${cls()}</span></div>
@@ -104,7 +196,7 @@ function createStudio({esc,icon,cash,img,nav,notify,enroll,release}){
  }
  function income(){
    const w=active(),d=s.outcome||s.award;
-   if(!d)return empty(!w?'先提交一份作品':'评判尚未锁定，暂未产生分成',!w?s.draft?'继续编辑':'去领任务':'查看进度',!w?s.draft?'edit':'brief':'mine');
+   if(!d)return empty(!w?'先提交一份作品':'评判尚未锁定，暂未产生分成',!w?s.draft?'继续编辑':'浏览任务':'查看进度',!w?s.draft?'edit':'brief':'mine');
    const g=d.grant,t=d.test;
    return `<article class="panel crpay"><div class="line"><div><small>${w.id}　/　${s.outcome?'模拟结算':'按示例账单试算'}　 ·　 非可提现余额</small><h2>${cash(g.sum)}</h2></div>${btn('proof','导出分账凭证 '+icon('export'),'outline',w.id)}</div>
    <div class="crsplit">${g.amounts.map((n,i)=>`<div><b>${pct[i]}%</b><div><strong>${cash(n)}</strong><small>${money[i]}</small></div></div>`).join('')}</div>
@@ -116,7 +208,13 @@ function createStudio({esc,icon,cash,img,nav,notify,enroll,release}){
    ${d.brief?`<p class="why">下一轮共创建议　${esc(d.brief)}</p>`:''}
    <div class="line">${btn('jury','回到本轮评判台 '+icon('arrow'),'primary')}</div></article>`;
  }
- function render(){return topBar()+({brief:home,edit,mine,income})[tab]();}
+ function render(){
+   const banner=role==='author'?lead('创意任务','用前三秒讲清一个卖点','提交主画面和 30 秒分镜文案，查看评审反馈与分成。'):
+     role==='miner'?lead('预测任务','预测每条广告的净首购率','提交三种场景下的九个概率，与内置模型同场评分。'):
+       lead('验证任务','同一批答卷，两种方法复算','检查漏答与评分冲突，决定本轮能否更新选片权重。');
+   const body=role==='author'?(tab==='brief'?banner:'')+tabs()+({brief:home,edit,mine,income})[tab]():banner+participate();
+   return '<section class="co-lab">'+topBar()+body+'</section>';
+ }
  function sendFile(w){
    const {image,...receipt}=w;
    const obj={...receipt,decision:w.id===active().id?s.award:null,settlement:w.id===active().id?s.outcome:null,chainSubmitted:false};
@@ -153,6 +251,11 @@ function createStudio({esc,icon,cash,img,nav,notify,enroll,release}){
    $('crCheck').textContent=warning||'文案初筛通过。未发现与本批候选稿高度相似的文案。';
  }
  async function act(a,v){
+   if(a==='role'&&roles.some(arr=>arr[0]===v)){role=v;return show(tab,false);}
+   if(a==='condition'&&modes.some(arr=>arr[0]===v)){mode=v;reports.reviewer=null;return show(tab,false);}
+   if(a==='scenario'&&['0','1','2'].includes(v)){scene=Number(v);return show(tab,false);}
+   if(a==='run')return runSample();
+   if(a==='example'){values.splice(0,9,...sampleGrid.map(String));reports.miner=null;return show(tab,false);}
    if(['brief','edit','mine','income'].includes(a))return show(a);
    if(a==='jury')return nav('jury');
    if(a==='pick'){
@@ -168,8 +271,12 @@ function createStudio({esc,icon,cash,img,nav,notify,enroll,release}){
  }
  function handle(fn){if(busy)return;busy=true;Promise.resolve().then(fn).catch(err=>notify(err.message)).finally(()=>busy=false);}
  document.addEventListener('click',e=>{const b=e.target.closest('[data-cr]');if(b)handle(()=>act(b.dataset.cr,b.dataset.v));});
- document.addEventListener('submit',e=>{if(e.target.id==='crForm'){e.preventDefault();handle(submit);}});
+ document.addEventListener('submit',e=>{if(e.target.id==='coForecast'){e.preventDefault();handle(runSample);return;}if(e.target.id==='crForm'){e.preventDefault();handle(submit);}});
  document.addEventListener('input',e=>{
+   if(e.target.closest('#coForecast')){
+     const i=Number(e.target.name.slice(1));if(i>=0&&i<9)values[i]=e.target.value;
+     reports.miner=null;$('coReport')?.remove();return;
+   }
    if(!s.draft||!e.target.closest('#crForm'))return;
    s.draft.title=$('crName').value;s.draft.line=$('crCopy').value;s.draft.allow=$('crRight').checked;
    $('crTitle').textContent=s.draft.title;$('crLine').textContent=s.draft.line;$('crCheck').textContent='';save();
@@ -177,18 +284,18 @@ function createStudio({esc,icon,cash,img,nav,notify,enroll,release}){
  document.addEventListener('change',e=>{if(e.target.id==='crUpload')handle(()=>upload(e.target.files[0]));});
  function reviewed(w,r){
    if(w?.digest!==active()?.digest||!w)return;
-   active().review=r;s.award=s.outcome=null;tab='mine';save();
+   role='author';active().review=r;s.award=s.outcome=null;tab='mine';save();
  }
  function confirmed(work,batch,award,ids){
    const w=active();if(!w||work?.digest!==w.digest)return;
    const grant=award.grants.find(g=>g.id===w.id);if(!grant)return;
-   s.award={grant,batch,count:award.grants.length,pool:total(award.tiers),test:ids.includes(w.id)?award.trial.stats.map(x=>x[s.k]):null};
+   role='author';s.award={grant,batch,count:award.grants.length,pool:total(award.tiers),test:ids.includes(w.id)?award.trial.stats.map(x=>x[s.k]):null};
    s.outcome=null;tab='income';save();
  }
  function settled(z){
    const w=active();
    if(!w||z.campaign.works?.[w.id]?.digest!==w.digest||!s.award||z.campaign.authorBatch!==s.award.batch)return;
-   s.outcome={...s.award,grant:z.grants.find(x=>x.id===w.id),pool:z.report.dev,held:z.held,
+   role='author';s.outcome={...s.award,grant:z.grants.find(x=>x.id===w.id),pool:z.report.dev,held:z.held,
      qty:z.report.ads[s.k].id===w.id?z.report.byAsset[s.k].qty:null,brief:z.campaign.insight.brief};
    tab='income';save();
  }

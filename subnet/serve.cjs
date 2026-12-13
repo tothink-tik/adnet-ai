@@ -321,7 +321,7 @@ function main() {
       server.close();
       return;
     }
-    const url = origin + '/index.html#jury';
+    const url = origin + '/index.html#demo';
     console.log('AdNet AI 双评审台  ' + url);
     console.log('仅使用本机合成数据，无需钱包。按 Ctrl+C 关闭。');
     if (process.platform === 'win32' && process.argv.includes('--open') && process.env.SystemRoot) {
