@@ -1,7 +1,8 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>机制提案 | AdNet AI 广告共创与分发子网</title><link rel="icon" type="image/svg+xml" href="assets/mark.svg"><link rel="stylesheet" href="src/style.css"><link rel="stylesheet" href="src/proposal.css"></head><body><header><div class="shell mast"><a class="brand" href="index.html" aria-label="AdNet AI 首页"><svg viewBox="0 0 40 40" width="36" height="36" aria-hidden="true"><g fill="currentColor"><path d="M20 1 39 11 20 21 1 11z"/><path d="m1 19 5-2.7 14 7.4 14-7.4 5 2.7-19 10z"/><path d="m1 27 5-2.7 14 7.4 14-7.4 5 2.7-19 10z"/></g></svg>AdNet<span>AI</span></a><div class="links"><a href="index.html">子网总览</a><a href="delivery.html">交付页<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a class="github" href="https://github.com/tothink-tik/adnet-ai">GitHub <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a></div></div></header><main><div class="hero"><div class="shell"><div class="eyebrow">BITTENSOR　 /　 BUILD A SUBNET</div><h1>广告共创与分发子网</h1><p>创作者提交授权广告，矿工预测各场景的净首购率，验证者用售后结果复核，广告商按效果付费。</p><div class="launch"><a href="index.html#demo">进入子网总览 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a href="deck/AdNet-AI.pdf">六页路演稿 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a></div><small>tothink-tik 和 JamieX35　　 预测与量化智能</small></div></div><div class="shell read"><aside><div class="toc"><b>机制提案</b><a href="#part1">01　引言</a><a href="#part2">02　激励与机制设计</a><a href="#part3">03　贡献者设计</a><a href="#part4">04　评估者设计</a><a href="#part5">05　业务逻辑与市场依据</a><a href="#part6">06　系统架构与工作流</a><a class="other" href="talk.html">机制讲解稿 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a class="other" href="deck/AdNet-AI.pptx">下载 PPTX <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a></div></aside><div class="copy"><blockquote>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>机制提案 | AdNet AI 广告共创与分发子网</title><link rel="icon" type="image/svg+xml" href="assets/mark.svg"><link rel="stylesheet" href="src/style.css"><link rel="stylesheet" href="src/proposal.css"></head><body><header><div class="shell mast"><a class="brand" href="index.html" aria-label="AdNet AI 首页"><svg viewBox="0 0 40 40" width="36" height="36" aria-hidden="true"><g fill="currentColor"><path d="M20 1 39 11 20 21 1 11z"/><path d="m1 19 5-2.7 14 7.4 14-7.4 5 2.7-19 10z"/><path d="m1 27 5-2.7 14 7.4 14-7.4 5 2.7-19 10z"/></g></svg>AdNet<span>AI</span></a><div class="links"><a href="index.html">子网总览</a><a href="delivery.html">交付页<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a class="github" href="https://github.com/tothink-tik/adnet-ai">GitHub <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a></div></div></header><main><div class="hero"><div class="shell"><div class="eyebrow">BITTENSOR　 /　 BUILD A SUBNET</div><h1>广告共创与分发子网</h1><p>AI 可以快速生成许多广告。AdNet AI 让创作者公开竞稿、矿工按场景选片、验证者用售后订单检验推荐，帮品牌决定下一笔预算投给谁。</p><div class="launch"><a href="index.html#demo">进入子网总览 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a href="deck/AdNet-AI.pdf">六页路演稿 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a></div><small>tothink-tik 和 JamieX35　　 预测与量化智能</small></div></div><div class="shell read"><aside><div class="toc"><b>机制提案</b><a href="#part1">01　引言</a><a href="#part2">02　激励与机制设计</a><a href="#part3">03　贡献者设计</a><a href="#part4">04　评估者设计</a><a href="#part5">05　业务逻辑与市场依据</a><a href="#part6">06　系统架构与工作流</a><a class="other" href="talk.html">机制讲解稿 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a class="other" href="deck/AdNet-AI.pptx">下载 PPTX <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a></div></aside><div class="copy"><blockquote>
 <p><strong>当前进度</strong>　共创评审、分发评审与奖金试算可在线体验。本地原型支持三个矿工和两路复算。提供 Bittensor 测试网适配代码，尚未联网登记节点或提交权重。所有投放、订单、画像授权及金额均为模拟。</p>
 </blockquote>
-<article id="part1"><div class="kicker">01　/　引言</div><h2>让不同团队共同回答一个广告问题</h2><p>一位顾客看过三条广告，点了最后一条，付款后又退款。品牌该继续用哪条广告？创作者该改哪个镜头？帮助成交的是文案、投放场景，还是顾客原本就想买？只看播放量和最后一次点击，三个问题都很难回答。</p>
+<article id="part1"><div class="kicker">01　/　引言</div><h2>AI 能批量生成广告，谁能验证哪一版多卖了货？</h2><p>对反复投放同一种商品的电商品牌，生成一批素材只解决了第一步。候选越多，越需要有人查重、审授权、分配有限的试投流量，最后分清哪些订单本来就会发生。对个人创作者和小团队，难点还在于保护未采用的创意，拿到具体反馈，并让有效的改稿获得回报。</p>
+<p><strong>一个顾客看了三条广告，点最后一条，下单后又全额退款。谁有贡献？</strong> 三条素材若均达到计费门槛，就按有效进度共分一份观看费。有效点击单独核验。这笔订单不计净首购，也不能证明任何作品带来新增销量。</p>
 <p><strong>AdNet AI 把“在这个场景展示哪条广告，更有可能带来首次购买”交给开放的模型竞赛。</strong> 品牌提供商品需求、原版广告、预算和可核验的成交结果。创作者提交不同版本，品牌审核试投资格。矿工预测各版本在不同场景的净首购率，验证者等售后期结束再打分。净首购指买家在该商家首次购买指定商品，且售后期满订单仍有效。</p>
 <p>品牌买到一组获授权的广告、按场景给出的推荐及一张能对账的投放账单。创作者知道哪一版获准试投，算法团队知道自己的预测比现有办法好多少。平台在买家授权范围内积累付费用户的群体画像，把出现的新需求写进下一轮共创任务。</p>
 <h3>为什么适合建子网</h3>
@@ -44,25 +45,25 @@
 <div class="tableholder"><table>
 <thead>
 <tr>
-<th>决策</th>
-<th>由谁判断</th>
-<th>决定什么</th>
+<th>判断环节</th>
+<th>本批模拟</th>
+<th>品牌收到的交付物</th>
 </tr>
 </thead>
 <tbody><tr>
 <td><a href="https://tothink-tik.github.io/adnet-ai/#creative">共创评审</a></td>
-<td>广告商核对卖点、场景、表达和授权</td>
-<td>哪些素材有资格试投，缺口由谁补上</td>
+<td>8 份投稿 → 6 份候选 → 3 个试投名额</td>
+<td>有版本记录和授权范围的素材包</td>
 </tr>
 <tr>
 <td><a href="https://tothink-tik.github.io/adnet-ai/#distribution">分发评审</a></td>
-<td>验证者用留出结果分别复算各矿工的预测误差</td>
-<td>各模型在下一轮选片中占多大权重</td>
+<td>每名矿工交 9 个概率，验证者独立复算</td>
+<td>每种场景的推荐版本、模型权重和回退条件</td>
 </tr>
 <tr>
 <td><a href="https://tothink-tik.github.io/adnet-ai/#bonus">奖金试算</a></td>
-<td>用两轮独立对照比较候选版和原版的净首购率</td>
-<td>哪些共创团队带来稳定增量，如何分配效果奖</td>
+<td>两轮独立对照，检验候选比原版多出的净首购</td>
+<td>一份投放账单、一份增量报告和下一轮创作方向</td>
 </tr>
 </tbody></table></div>
 <h3>贯穿算例　一次虚构的跑鞋广告征集</h3>
@@ -104,7 +105,8 @@
 <p>每批围绕同一商品。商家公开需求、原版广告、活动预算和禁用条件。创作者只对指定版本作本次试投授权。下一轮复用、跨渠道扩投、买断、源文件交付和模型训练都应另行约定。正式试点还需登记期限、地区、渠道与团队内部分成。</p>
 <p>创作者可以用 SHA-256 摘要核对送审版本是否发生变化。摘要本身无法证明作者身份、创作时间或权利归属。遇到争议，还需要原始素材、版本记录和授权证据。演示不提供正式版权登记或第三方时间认证。</p>
 <p>演示中八份匿名投稿先做相似度检查，两份近似稿待复核。商家先看每个方向各一份限权预览，未入围的方向由系统从剩余候选中继续补选。若 A1、C1 通过而 B1 未通过，第二轮只补 B2。三份都确认授权才锁定首批。累计查看六份或候选耗尽就暂停，不无限开放稿库。</p>
-<p>原型用字符三元组的 Jaccard 相似度初筛，阈值为 0.75。初筛解决稿件重复问题，创意复核需要比对提交时间、原件和授权记录。若涉及品牌对产品性能的宣称，试点还需核对品牌提供的证据。正式试点增加跨模态模型、授权参考库和人工复核。素材相似不能单独证明抄袭，投稿也不会自动取得训练许可。</p>
+<p>原型用字符三元组的 Jaccard 相似度初筛，阈值为 0.75。初筛解决稿件重复问题，创意复核需要比对提交时间、原件和授权记录。若涉及品牌对产品性能的宣称，试点还需核对品牌提供的证据。素材相似不能单独证明抄袭，投稿也不会自动取得训练许可。</p>
+<p>试点计划给每次预览附上独立标记和时间回执。图片用感知哈希（pHash）找近似版本，文案用语义向量筛出改写稿，视频可抽取关键帧。先排除品牌提供的公共素材和作者自己的修订版，再检查原稿与授权链。先提交只能说明接收顺序，争议期间只冻结有关作品和款项。</p>
 <h3>退稿后，具体该改哪里</h3>
 <p>广告商在<a href="https://tothink-tik.github.io/adnet-ai/#creative">共创评审</a>中对商品卖点清晰度、场景匹配度、创意表现力分别打 0 至 100 分，按 40%、30%、30% 加权。综合分至少 70 分且有本次试投许可，才能入围。下表为人工评分示例，原型尚不能自动评价图片创意。</p>
 <div class="tableholder"><table>
@@ -152,6 +154,8 @@
 </tr>
 </tbody></table></div>
 <p>跑鞋算例中，B1 的城市远景被退回。B2 在提速前增加鞋面网眼特写，卖点分从 62 升至 91，达到入围线，A1 与 C1 保留原评审结果。B2 此时只取得试投资格，效果奖金还要看独立复测。</p>
+<h3>为什么分三次奖励</h3>
+<p>若只奖第一名，创作者承担了全部试错成本。若按投稿数平分，复制和反复改名就能稀释奖金。AdNet AI 把较小的两笔奖留给合格参与和授权，主要奖励留给复测后仍能证明增量的团队。品牌打高分只能给一张试投门票，矿工预测正确也不能代替订单验证。核验人员的报酬按工作量计算，从平台服务费支付，以免他们从自己决定的名次中抽成。</p>
 <h3>广告费怎样进入开发者奖池</h3>
 <p>广告商承担费用。平台和个人推广者获得渠道分成，开发团队分享独立奖池，AdNet AI 用剩余服务费支付验证与运营成本。第五章列出每笔钱的来源。</p>
 <p>以核验广告费 1,600 元、暂定提取比例 30% 为例，开发者奖池为 480 元。借鉴 <a href="https://loudandclear.byspotify.com/faqs/how-is-streamshare-calculated/">Spotify 按份额分配的思路</a>，按活动、市场和结算周期独立记账。下列比例是本项目的设计。</p>
@@ -253,7 +257,64 @@
 <td>在限时内交九项概率、模型版本和矿工编号。缺项或超限，本次不计权重</td>
 </tr>
 </tbody></table></div>
-<h3>模型输入和输出</h3>
+<h3>共创任务书与交稿样例</h3>
+<p>下列 JSON 是试点拟采用的跨团队交换格式。商家先声明允许使用的卖点、截止时间、素材规格和验收条件。创作者交版本号、预览、成本和授权，评审端隐藏作者代号。示例使用仓库内公开的演示图，试点只向指定审稿人开放限时预览。</p>
+<details>
+<summary>展开广告主任务书（Brief JSON）</summary>
+
+<pre><code class="language-json">{
+  &quot;campaign_id&quot;: &quot;R1&quot;,
+  &quot;brand&quot;: &quot;跃迹（模拟）&quot;,
+  &quot;product&quot;: &quot;日常跑鞋&quot;,
+  &quot;price_cny&quot;: 399,
+  &quot;objective&quot;: &quot;net_first_purchase&quot;,
+  &quot;audience&quot;: &quot;有日常户外跑步需求的成年人&quot;,
+  &quot;placement&quot;: &quot;信息流&quot;,
+  &quot;directions&quot;: [&quot;慢跑缓震&quot;, &quot;提速透气&quot;, &quot;雨后抓地&quot;],
+  &quot;forbidden_claims&quot;: [&quot;绝对防滑&quot;, &quot;保证提速&quot;],
+  &quot;budget_cny&quot;: 4000,
+  &quot;pools&quot;: {&quot;view&quot;: 0.1, &quot;click&quot;: 0.2, &quot;sale&quot;: 0.7},
+  &quot;creative_pool_share&quot;: 0.30,
+  &quot;review&quot;: {&quot;selling_point&quot;: 0.40, &quot;scene&quot;: 0.30, &quot;expression&quot;: 0.30, &quot;pass&quot;: 70},
+  &quot;opens_at&quot;: &quot;2026-12-13T09:00:00+08:00&quot;,
+  &quot;deadline&quot;: &quot;2026-12-15T09:00:00+08:00&quot;,
+  &quot;limits&quot;: {
+    &quot;versions_per_author&quot;: 2,
+    &quot;api_usd_per_version&quot;: 3,
+    &quot;image_types&quot;: [&quot;png&quot;, &quot;jpeg&quot;, &quot;webp&quot;],
+    &quot;max_image_bytes&quot;: 8388608,
+    &quot;storyboard_seconds&quot;: 30
+  }
+}
+</code></pre>
+</details>
+
+<details>
+<summary>展开创作者交付的修订版（Submission JSON）</summary>
+
+<pre><code class="language-json">{
+  &quot;campaign_id&quot;: &quot;R1&quot;,
+  &quot;submission_id&quot;: &quot;B2&quot;,
+  &quot;parent_id&quot;: &quot;B1&quot;,
+  &quot;creator_alias&quot;: &quot;creator-B&quot;,
+  &quot;direction&quot;: &quot;提速透气&quot;,
+  &quot;submitted_at&quot;: &quot;2026-12-14T15:30:00+08:00&quot;,
+  &quot;preview&quot;: {
+    &quot;ref&quot;: &quot;assets/breeze.webp&quot;,
+    &quot;file_sha256&quot;: &quot;5139a2e9382cfabd28692e624feaeaa84248ff49da74ea132c9de9a3b69d1dd3&quot;
+  },
+  &quot;headline&quot;: &quot;让风，穿过每一步&quot;,
+  &quot;storyboard_seconds&quot;: 30,
+  &quot;storyboard&quot;: &quot;先拍鞋面网眼，再切到跑者加快步频，结尾展示商品与试穿入口。&quot;,
+  &quot;method&quot;: {&quot;tools&quot;: [&quot;AI 分镜辅助&quot;, &quot;人工剪辑&quot;], &quot;declared_api_usd&quot;: 1.2},
+  &quot;rights&quot;: {&quot;review&quot;: true, &quot;trial_once_if_selected&quot;: true, &quot;training&quot;: false}
+}
+</code></pre>
+</details>
+
+<p><strong>哪些限制由原型执行？</strong> 工作区检查预览图类型、8 MiB 大小上限和授权，记录版本关系与送审摘要。这里的文件哈希按公开样图原始字节计算，工作区凭证另含文案和版本信息，两者用途不同。当前提交主画面和 30 秒分镜文案，不上传视频原片。</p>
+<p><strong>哪些限制需要试点？</strong> 拟给一个创作批次 48 小时，每人一稿加一次修订。每版外部 API 成本试设 3 美元上限，只作资源约束，创作者可用本地模型。超时转下轮，超支或授权不清先挂起核对，保留申诉。不能按金额上限推算作者收入或商家应付。这些条件与下文矿工的秒级答题时限分开执行。</p>
+<h3>矿工的输入和输出</h3>
 <p>矿工的工作是估计在给定场景下展示每条候选广告后，发生净首购的概率。只报一个最喜欢的版本无法验证预测好坏，因此每位矿工须为所有候选交出数值。验证者先封存完整答卷，再使用未参与训练的样本评分。</p>
 <p>原型把每个素材方向编码为一个类别，内置模型用同一份模拟历史记录估计概率。外部团队可自行训练模型，再提交同格式的预测。生产试点需要提供获准使用的素材特征和历史汇总。单独评价模型时应固定素材和流量分配，若模型和素材同时变化，只能认定组合的效果。</p>
 <p>当前任务协议固定为三个场景和三个授权版本。依次按公园慢跑（<code>jog</code>）、节奏训练（<code>tempo</code>）、雨后街道（<code>rain</code>）排列。每行的三个值依次代表 A1 公园慢跑缓震、B2 提速透气、C1 雨后抓地。九个独立概率均在 0 到 1 之间，无需凑成 100%。</p>
@@ -339,7 +400,52 @@
 <h3>两路复算如何防止错判</h3>
 <p>V01 逐条计算，V02 按场景和素材分组统计，两者将均方误差保留到小数点后九位。任一矿工的两份误差不一致，就冻结整轮更新。漏答只淘汰该份答卷，其他合格矿工仍可得分。两种算法目前在同一台机器上运行。可在<a href="https://tothink-tik.github.io/adnet-ai/lab.html#score">模型实验室</a>切换漏答和复核冲突，观察权重变化。</p>
 <p>评判台可独立重放同一批记录，核对模型、误差、权重和推荐，再对答卷封存摘要。进入售后回单演示，商家和验证方分别提供九组汇总数字，每组只含入组账号数、首购数、全额退款数。模拟少报一笔退款，两份回单不一致，重评冻结。修正后再核对。只接受同一批次、同一预测摘要且标记为售后期满的回单。原型可用模拟回单演练，正式结算仍须两方独立取数。</p>
-<p>试点拟按日封存任务与响应摘要，售后结果成熟后按周复评。不同运营方先分别承诺结果摘要，再公开复算依据。随机抽取 10% 的题批跨团队核对，固定校验题检查漏算。冲突批次暂停提交，由第三方重放。关联方回避，确认串谋者取消本批验证服务费并退出后续派单，可在七日内申诉。</p>
+<p>试点拟按日封存任务与响应摘要，售后结果成熟后按周复评。不同运营方先分别锁定结果摘要，再公开复算依据。随机抽取 10% 的题批跨团队核对，用隐藏校验题检查漏算。冲突批次暂停提交，由第三方重放。关联方回避，确认串谋者取消本批验证服务费并退出后续派单，可在七日内申诉。</p>
+<h3>从截稿到结算，何时能下结论</h3>
+<p>试点时间以截稿时刻 T 为起点。下表是拟议的服务节奏，当前演示能直接切换各阶段。试点跨轮补选会顺延发题时间。</p>
+<div class="tableholder"><table>
+<thead>
+<tr>
+<th>时点</th>
+<th>要做的判断</th>
+<th>允许发生的动作</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>T（截稿）</td>
+<td>文件、授权、重复性是否过关</td>
+<td>生成匿名候选，疑似同稿转复核</td>
+</tr>
+<tr>
+<td>T + 12 小时</td>
+<td>卖点、场景与表现力是否达标</td>
+<td>品牌按统一量表盲审，只为缺额方向补选</td>
+</tr>
+<tr>
+<td>T + 24 小时</td>
+<td>哪些作品被退回，理由是什么</td>
+<td>给出逐项分数，开放 24 小时评审异议窗口</td>
+</tr>
+<tr>
+<td>最早 T + 48 小时</td>
+<td>名额、版本和试投授权是否齐全</td>
+<td>无争议才锁定首批，封存矿工预测，开启对照试投</td>
+</tr>
+<tr>
+<td>T + 7 天</td>
+<td>有哪些可疑流量、待成熟订单和退款</td>
+<td>出进度报告，点击归因仍从每次有效点击单独起算</td>
+</tr>
+<tr>
+<td>归因与售后结束后</td>
+<td>回单是否一致，两轮试验是否达标</td>
+<td>更新模型权重，按核验广告费定池，独立复测通过后才分效果奖</td>
+</tr>
+</tbody></table></div>
+<h3>如何发现评审偷懒和串谋</h3>
+<p><strong>先核验已知答案。</strong> 试点拟让隐藏校验题占复核任务的 5%，例如同一订单被重复计入、退款漏记一笔。校验题与真实计费隔离。新评估者先做两批练习，累计至少 20 道有标准答案的校验题后，以 90% 正确率作为继续接单的试行门槛。样本不足时继续练习。低于门槛须暂停派单并复训，不能因一次错误就认定作弊。</p>
+<p><strong>再找持续偏向同一人的证据。</strong> 记录匿名评审者和投稿者之间的分配关系，同一任务内比较打分偏差、重复搭档和异常同步。连续多批给固定作者高分，先交无关联人员盲评。此类信号只触发审计。负责复核的团队不得参与同批投稿或推荐，确认串谋才取消相应费用。</p>
+<p><strong>验证者也接受检查。</strong> 两路程序对同一份错误回单可能算出相同答案。因此还要将商家回单与独立取数结果核对。原型可模拟漏报退款并冻结重评，抽样派单、隐藏校验题和跨团队关系分析留待试点。</p>
 <h3>验证者为何愿意认真复算</h3>
 <p>商业试点从平台服务费中支付独立核验工作的报酬，事前约定单价，交付可复算的结果并通过抽查后才付。示例按三份核验工作各 40 元估算，共 120 元。多确认一笔首购、把某位矿工推上榜首，都不会使核验费增加。三份工作是成本假设，原型使用两路复算。</p>
 <p>网络侧拟由具备资格的验证者将有正向改进的矿工映射到对应节点，按允许的节奏提交权重。<a href="https://guides.learnbittensor.org/learn/yuma-consensus">Yuma 共识</a>汇总不同验证者的意见，矿工激励和验证者分红依网络规则及共识结果确定。演示中的本地权重用于模拟选片，无法据此推算链上收入。</p>
@@ -639,6 +745,51 @@
 </article><article id="part6"><div class="kicker">06　/　系统架构与工作流</div><h2>如何让结果回到下一次投放</h2><p><strong>每轮有两条时间线。</strong> 广告位需要立即拿到选片结果，因此应用使用最近一次通过复核的权重。新一轮预测先封存，待售后期满才更新评分。商家结算、共创判奖和买家画像分别使用各自获准的数据。</p>
 <figure class="process"><figcaption>广告共创与分发子网架构</figcaption><ol><li><span>01</span><strong>品牌发布任务</strong><div>锁定商品、原版、预算和评价标准。</div></li><li><span>02</span><strong>共创与评审</strong><div>创作者交授权预览，广告主按方向评审，退回只补一稿。</div></li><li><span>03</span><strong>矿工预测</strong><div>广告位发起请求。验证者向矿工发题，矿工为每对素材和场景提交净首购率。</div></li><li><span>04</span><strong>应用选片</strong><div>应用按已生效的权重汇总。平台与个人分发，同时留出对照。</div></li><li><span>05</span><strong>验证者复算</strong><div>核对观看、点击、首购与退款，复算预测误差和增量。</div></li></ol><div class="return"><div><b>返回模型侧</b><p>两名验证者核对误差，汇总权重供下一轮选片。测试网待接入。</p></div><div><b>返回商业侧</b><p>结算渠道与共创者奖励。用获授权的买家群体反馈，提出下一轮创作任务。</p></div></div></figure>
 
+<h3>七个模块的交付边界</h3>
+<div class="tableholder"><table>
+<thead>
+<tr>
+<th>模块</th>
+<th>已可操作</th>
+<th>试点还需验证</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>品牌任务</td>
+<td>发布模拟需求、设定预算和三类目标</td>
+<td>商户身份、任务书签发与履约</td>
+</tr>
+<tr>
+<td>共创工作区</td>
+<td>接单、交预览、改稿和接收通知</td>
+<td>多团队独立账号、时限与资源核验</td>
+</tr>
+<tr>
+<td>投稿与授权</td>
+<td>文案查重、版本摘要、限权预览</td>
+<td>图像与视频近似检索、外部时间回执</td>
+</tr>
+<tr>
+<td>评审与选片</td>
+<td>模型交卷、两路复算、冲突冻结</td>
+<td>独立测试网节点、链上回执</td>
+</tr>
+<tr>
+<td>广告分发</td>
+<td>场景切换、平台和个人渠道模拟</td>
+<td>真实广告位、通行码签发与跨渠道对账</td>
+</tr>
+<tr>
+<td>核验与结算</td>
+<td>退款差异、三池计费、两轮增量分奖</td>
+<td>商户独立回单、真实收付款及争议执行</td>
+</tr>
+<tr>
+<td>反馈与再发题</td>
+<td>汇总模拟的授权买家反馈</td>
+<td>授权撤回、样本偏差、增量能否重复</td>
+</tr>
+</tbody></table></div>
 <h3>广告位怎样调用</h3>
 <p>投放平台提交广告位所属场景和授权候选集。以 <code>B731-A1B2C1</code> 为例，节奏训练场景的<a href="https://tothink-tik.github.io/adnet-ai/#distribution">分发评审</a>给出 A1、B2、C1 的加权净首购率 3.28%、5.01%、1.19%，应用据此展示 B2，并记录题批、素材和评分版本。切换到公园慢跑，A1 以 8.04% 获选。投放方只需调用选片结果，原始购买数据不交给矿工。</p>
 <p>若所有模型均未超过基线，应用回退至商家原版。若两路复算不一致，原型直接展示冻结状态。正式试点将沿用上一轮仍有授权的版本，授权过期时回退至商家原版。</p>
