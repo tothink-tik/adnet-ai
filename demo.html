@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AdNet AI · 广告共创与分发子网 | 路演 Demo</title>
+<meta name="description" content="60 秒观看一条创意从投稿到分奖。亲手切换模型验证冲突，对照创意竞赛与增量分账。">
+<link rel="icon" href="assets/mark.svg">
+<style>
+*{box-sizing:border-box}html{color-scheme:dark;scroll-padding-top:20px}
+body{margin:0;background:radial-gradient(ellipse at 80% 0%,#161834,transparent 40%),#060914;color:#f7f8ff;font:15px/1.65 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;--cyan:#52f4e2;--fuchsia:#ff83d9;--low:#aab8d2;--line:#283047}
+main,header,footer{width:min(1192px,91%);margin:auto}header,nav,.line,footer,.mark,.heading,.actions{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+header,footer,.line,.heading{justify-content:space-between}
+header{min-height:72px;border-bottom:1px solid var(--line);padding:12px 0}
+a{text-decoration:none;color:inherit}nav a:hover,.side a:hover,.mark span,summary,.ref,.cyan{color:var(--cyan)}
+.mark{font-size:23px;font-weight:800;letter-spacing:-.04em;gap:7px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(26px,3.2vw,44px);letter-spacing:-.035em;line-height:1.25;margin-top:5px}
+h2{font-size:clamp(22px,2.4vw,34px);letter-spacing:-.03em;line-height:1.38}
+small,nav,footer,.muted,.hint{color:var(--low);font-size:14px}.eyebrow{color:var(--cyan);font:700 12px/1.4 "Segoe UI",sans-serif;letter-spacing:.13em}
+.heading{margin:32px 0 22px}.primary,.secondary,button{display:inline-block;padding:10px 17px;border:1px solid #505777;border-radius:9px;color:#eff4ff;font-weight:600;font-size:14px;cursor:pointer;background:none}
+.primary{background:var(--cyan);color:#071722;border-color:var(--cyan)}.primary:hover{background:#adfff4}
+.secondary:hover,button:hover{background:#202c46}.actions{gap:10px}
+.feature,.trial{display:grid;grid-template-columns:minmax(0,1.57fr) minmax(0,1fr);gap:clamp(20px,3vw,45px);align-items:center}
+video{display:block;width:100%;aspect-ratio:1.6;border-radius:15px;background:#040714;border:1px solid #313849}
+.line{font-size:13px;color:var(--low);margin-top:8px;gap:8px}
+.side h2{font-size:clamp(21px,2vw,28px);margin-bottom:12px}
+.side>a{display:grid;grid-template-columns:30px minmax(0,1fr) 20px;gap:10px;border-top:1px solid var(--line);padding:15px 0}
+.side strong{display:block;font-size:17px;margin-bottom:3px}.side b{font:600 16px/1.8 Consolas,monospace;color:var(--cyan)}
+.side>a:nth-of-type(2) b{color:#a694ff}.side>a:nth-of-type(3) b{color:var(--fuchsia)}
+.side a:last-child{border-bottom:1px solid var(--line);color:var(--cyan)}
+#compare{margin-top:35px;padding-top:31px;border-top:1px solid var(--line)}#compare h2{margin:6px 0 10px}
+.trial{grid-template-columns:1fr 1.16fr;margin-top:23px;align-items:start}
+.control,.award{padding:22px 25px;background:#101526;border:1px solid var(--line);border-radius:15px;min-width:0}
+label{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.knob{display:grid;grid-template-columns:120px minmax(65px,1fr) 36px;margin-top:16px}
+input{accent-color:var(--cyan);width:100%;margin:0}
+output{text-align:right;font:600 16px/1.5 Consolas,monospace}
+label.check{justify-content:flex-start;margin:18px 0 0;font-size:14px}
+.check input{width:17px;height:17px;flex:none}
+.control .line,.award .line{margin:0;color:#edf2ff;font-size:16px}
+button{font-size:13px;padding:6px 10px}.actions button{font-family:inherit}
+.result{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:10px;margin:11px 0 17px}.result span{color:var(--low);font-size:13px}.result b{font-size:clamp(21px,2.4vw,33px);display:block;line-height:1.4;color:white}.result span:last-child b{color:var(--cyan)}
+.strip{display:flex;gap:3px;height:10px;border-radius:5px;overflow:hidden;margin-bottom:18px}.strip i:nth-child(1){background:#f684d8;flex:4}.strip i:nth-child(2){background:#ac93ff;flex:3}.strip i:nth-child(3){background:#52f4e2;flex:2}.strip i:nth-child(4){background:#ffbf73;flex:1}
+.tier{display:grid;grid-template-columns:1fr auto auto;gap:14px;align-items:center;border-bottom:1px solid #273047;padding:8px 0;font-size:14px}
+.tier span{color:var(--low)}.tier strong{font-variant-numeric:tabular-nums}
+#why{color:#e1eaff;font-size:14px;margin-top:14px}
+details{border-top:1px solid var(--line);margin:24px 0 8px;padding-top:14px}
+summary{cursor:pointer;font-weight:600}details p{margin:10px 0;color:#c8d2e7}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:14px}th,td{padding:6px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}th{color:#a4b4cf}
+footer{border-top:1px solid var(--line);padding:24px 0 36px;margin-top:28px}
+@media(max-width:850px){.feature,.trial{grid-template-columns:1fr}.feature{gap:20px}.side>a{padding:11px 0}.heading{margin:25px 0 16px}.heading .actions{margin-bottom:2px}.trial{gap:13px}}
+@media(max-width:580px){header{gap:9px}.mark{font-size:19px}nav{gap:12px;font-size:12px}.heading{gap:13px}nav a:first-child{display:none}h1{font-size:7vw}.primary,.secondary{font-size:13px;padding:8px 12px}.knob{grid-template-columns:103px minmax(56px,1fr) 30px;font-size:13px}.control,.award{padding:16px}.tier{gap:10px;font-size:13px}small,.muted,footer{font-size:13px}.line{font-size:12px}.control .line{font-size:14px}.result b{font-size:20px}.side>a{grid-template-columns:22px 1fr 16px}.side strong{font-size:16px}th,td{padding:5px;font-size:13px}.line .actions{gap:6px}}
+</style></head>
+<body>
+<header><a class="mark" href="index.html"><img src="assets/mark.svg" width="27" height="27" alt="">AdNet <span>AI</span></a><nav><a href="proposal.html">机制提案</a><a href="talk.html">演讲稿</a><a href="delivery.html">交付页 ↗</a></nav></header>
+<main>
+<div class="heading"><div><div class="eyebrow">BITTENSOR　 /　 BUILD A SUBNET</div><h1>广告共创与分发子网</h1></div>
+<div class="actions"><a class="primary" href="deck/AdNet-AI.pptx" download>下载路演 PPTX ↓</a><a class="secondary" href="deck/AdNet-AI.pdf" target="_blank" rel="noopener">放映 PDF ↗</a></div></div>
+<section class="feature">
+<div><video controls playsinline muted preload="metadata" poster="assets/orbit.webp" src="deck/AdNet-AI.mp4" aria-label="60 秒无声实机演示，含共创评审、分发复算和分奖"></video>
+<div class="line"><span>60 秒实机演示 · 静音 · 模拟数据</span><a href="deck/AdNet-AI.mp4" download>保存录屏 ↓</a></div></div>
+<div class="side"><h2>一条广告，三次判断</h2>
+<a href="index.html#creative"><b>01</b><div><strong>哪一版能试投？</strong><small>看改稿从 61.1 分提高到 91 分，撤回授权再试。</small></div><b>↗</b></a>
+<a href="index.html#distribution"><b>02</b><div><strong>谁的模型选得准？</strong><small>切换场景，看推荐变化。制造复算冲突，观察权重冻结。</small></div><b>↗</b></a>
+<a href="index.html#bonus"><b>03</b><div><strong>谁多带来了新买家？</strong><small>把复测首购从 700 调到 500，B 团队的分成从 ¥188.16 降至 ¥15.36。</small></div><b>↗</b></a>
+<a href="#compare"><b>＋</b><strong>改用四档竞赛奖池，谁会获奖？</strong><b>↓</b></a></div>
+</section>
+<section id="compare">
+<div class="eyebrow">EXPERIMENT　 /　 规则对照</div>
+<h2>如果按创意评分提前分奖</h2>
+<p class="muted">下方用 15 支模拟团队试算另一种赛制。可改动 A 队的四项得分，观察 ¥480 如何重分。正式方案仍按 <a class="ref" href="index.html#bonus">1%／9%／90% 分奖</a>，验证费单列，两套账互不叠加。</p>
+<div class="trial">
+<div class="control"><div class="line"><strong>A 队 · 模拟盲评</strong><div class="actions"><button id="case">试试低分稿</button><button id="reset">恢复</button></div></div>
+<div id="form"></div><label class="check"><input type="checkbox" id="veto">缺少必要授权，取消资格</label>
+<label class="check"><input type="checkbox" id="freeze">发现评审串谋线索，暂停发奖</label>
+</div>
+<div class="award" aria-live="polite">
+<div class="result"><span>综合分<b id="score"></b></span><span>名次<b id="rank"></b></span><span>A 队可领取<b id="take"></b></span></div>
+<div class="strip" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<div class="tier"><b>40% 冠军</b><span>最高分</span><strong>¥192</strong></div>
+<div class="tier"><b>30% 头部</b><span>其余前 20% 按分数平方</span><strong>¥144</strong></div>
+<div class="tier"><b>20% 达标</b><span>其余 ≥ 60 分按分数</span><strong>¥96</strong></div>
+<div class="tier"><b>10% 评估者</b><span>按通过核验的表现</span><strong>¥48</strong></div>
+<p id="why"></p></div></div>
+<details><summary>查看 15 队明细与评估者分账</summary><p class="muted">冠军同分平分。以 15 份参赛稿为固定分母，前 3 名除冠军外进入头部档，末位同分并列。低于 60 分或缺少授权不参与。各档按分取整，余数从小数部分最高者开始补足。</p>
+<table><thead><tr><th>团队</th><th>分数</th><th>档位</th><th>可领取</th></tr></thead><tbody id="rows"></tbody></table><p id="check"></p></details>
+<details><summary>从任务到复核，如何检验评分？</summary>
+<p>试点设 48 小时交稿窗口，每个版本外部 API 成本上限 3 美元。截稿时查重，12 小时内匿名评审，24 小时出分，48 小时后锁定无争议作品。第 7 天看回流数据，等售后和独立复测完成再核算正式效果奖。</p>
+<p>竞赛试点观察三个目标，包括需求符合度 ≥ 80 分、点击率较基线提升 ≥ 25%、评审者一致性 Krippendorff’s α ≥ 0.6。它们是待验证的目标。点击提升不能单独证明净首购增加。</p>
+<p>收到高度相似的作品，先核对时间回执、版本关系与授权。评估者若长期给固定团队异常高分，先冻结复核，再由无关联团队重放隐藏校验题。确认串谋才停派并取消费用，误报解除冻结。此处开关仅模拟复核状态。</p>
+<a class="ref" href="proposal.html#part3">查看任务书与交稿样例 ↗</a></details>
+</section></main>
+<footer><span>AdNet AI　/　tothink-tik　+　JamieX35</span><span>子网原型 · 未上链 · 无真实支付</span></footer>
+<script>
+const $=id=>document.getElementById(id);
+const params=[['相关性',30,92],['预测效果',30,88],['创意质量',25,90],['合规安全',15,96]];
+$('form').innerHTML=params.map(([title,w,v],i)=>`<label class="knob">${title} · ${w}%<input aria-label="${title}" type="range" min="0" max="100" value="${v}" id="v${i}"><output id="out${i}">${v}</output></label>`).join('');
+function split(pool,group,power){
+ const parts=group.map(item=>({item,weight:item.s**power}));
+ const total=parts.reduce((s,x)=>s+x.weight,0);
+ if(!total)return;
+ let rest=pool;
+ for(const p of parts){p.item.amount=Math.floor(pool*p.weight/total);rest-=p.item.amount;p.fraction=pool*p.weight%total;}
+ parts.sort((a,b)=>b.fraction-a.fraction);
+ for(let i=0;i<rest;i++)parts[i].item.amount++;
+}
+const money=cents=>'¥'+(cents/100).toFixed(2);
+function render(){
+ const score=params.reduce((sum,[,w],i)=>{const n=+$('v'+i).value;$('out'+i).value=n;return sum+n*w},0);
+ const veto=$('veto').checked,freeze=$('freeze').checked;
+ const teams=[score,9400,9000,8650,8420,8135,7950,7575,7330,7160,6815,6330,6050,5980,5100].map((s,i)=>({id:String.fromCharCode(65+i),s,amount:0,ok:s>=6000&&!(i===0&&veto)}));
+ const ranked=teams.filter(x=>x.ok).sort((a,b)=>b.s-a.s);
+ for(const x of teams){
+  x.rank=x.ok?1+ranked.filter(y=>y.s>x.s).length:0;
+  x.group=!x.ok?'未入围':x.rank===1?'冠军':x.rank<=3?'头部':'达标';
+ }
+ for(const [label,cents,exp] of [['冠军',19200,0],['头部',14400,2],['达标',9600,1]])split(cents,ranked.filter(x=>x.group===label),exp);
+ const reviewers=[{id:'V01',s:20},{id:'V02',s:18}];split(4800,reviewers,1);
+ const a=teams[0];
+ $('score').textContent=(score/100).toFixed(2);$('rank').textContent=a.rank?'#'+a.rank:'—';$('take').textContent=freeze?'复核中':money(a.amount);
+ $('why').textContent=freeze?'发现异常评分关系，整批 ¥480 暂存。解除冻结可恢复试算。':veto?'缺少授权，即使得分最高也不能得奖。':a.ok?'A 队进入'+a.group+'档。此时尚无复测订单，提前发奖的风险由品牌承担。':'A 队未达到 60 分，其他团队重新分配名额。';
+ const all=teams.concat(reviewers);
+ $('rows').innerHTML=teams.slice().sort((a,b)=>Number(b.ok)-Number(a.ok)||b.s-a.s).map(x=>`<tr><td>${x.id}</td><td>${(x.s/100).toFixed(2)}</td><td>${x.group}</td><td>${money(freeze?0:x.amount)}</td></tr>`).join('');
+ const sum=all.reduce((s,x)=>s+x.amount,0);
+ $('check').textContent='两位评估者分别答对 20/20、18/20 道校验题，按正确率分得 '+money(freeze?0:reviewers[0].amount)+' 和 '+money(freeze?0:reviewers[1].amount)+'。合计可发 '+money(freeze?0:sum)+'，暂存 '+money(freeze?sum:0)+'。';
+}
+function preset(low){params.forEach((p,i)=>$('v'+i).value=low?[55,47,53,78][i]:p[2]);$('veto').checked=false;$('freeze').checked=false;render()}
+$('case').onclick=()=>preset(true);$('reset').onclick=()=>preset(false);
+document.querySelector('.control').addEventListener('input',render);render();
+</script></body></html>

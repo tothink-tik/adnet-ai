@@ -71,7 +71,7 @@ function mechanismStory({cash,icon}){
    </section>`;
  }
  function credits(){
-   return `<div class="subwrap netcredits"><span>AdNet AI　/　tothink-tik　+　JamieX35</span><div><a href="talk.html">机制讲稿</a><a href="deck/AdNet-AI.pptx">路演 PPTX</a><a href="lab.html">模型实验室</a><a href="proposal.html">阅读提案</a><a href="https://github.com/tothink-tik/adnet-ai">GitHub ${up}</a></div></div>`;
+   return `<div class="subwrap netcredits"><span>AdNet AI　/　tothink-tik　+　JamieX35</span><div><a href="demo.html">路演 Demo</a><a href="talk.html">机制讲稿</a><a href="deck/AdNet-AI.pptx">路演 PPTX</a><a href="lab.html">模型实验室</a><a href="proposal.html">阅读提案</a><a href="https://github.com/tothink-tik/adnet-ai">GitHub ${up}</a></div></div>`;
  }
  function overviewFigure(type){
 
@@ -148,7 +148,7 @@ function mechanismStory({cash,icon}){
    `<div class="trialcash"><span>作者本轮分成</span><strong>${cash(g.sum)}</strong></div>
    <div class="cashparts">${g.amounts.map((n,i)=>['共创 ','授权 ','效果 '][i]+cash(n)).join('　+　')}</div>`+
    note(passed?'两轮都达标。A1 和 B2 每万用户分别新增 60、40 单，按 6∶4 分配效果奖。':'B2 复测与原版持平，失去效果奖，保留共创与授权奖励。A1 成为唯一达标作品。')+
-   `<small>初测和复测各须每万人新增至少 10 单，且率差减去 2.4 倍标准误后仍为正。试验数据不重复计入广告费。</small>`,'<a href="#flow-6">查验投放账单 ↗</a>'];
+   `<small>初测和复测各须每万人新增至少 10 单，且率差减去 2.4 倍标准误后仍为正。试验数据不重复计入广告费。</small>`,'<a href="demo.html#compare">试算四档竞赛奖池 ↗</a><a href="#flow-6">查验投放账单 ↗</a>'];
  }
  function draw(){
    if(document.body.dataset.page!=='demo')return;

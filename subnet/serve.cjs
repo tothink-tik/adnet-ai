@@ -175,9 +175,9 @@ const media = {
   '.html':'text/html; charset=utf-8', '.js':'text/javascript; charset=utf-8',
   '.css':'text/css; charset=utf-8', '.json':'application/json; charset=utf-8',
   '.png':'image/png', '.webp':'image/webp', '.svg':'image/svg+xml',
-  '.pdf':'application/pdf', '.pptx':'application/vnd.openxmlformats-officedocument.presentationml.presentation'
+  '.mp4':'video/mp4', '.pdf':'application/pdf', '.pptx':'application/vnd.openxmlformats-officedocument.presentationml.presentation'
 };
-const publicPath = /^\/(?:(?:index|lab|proposal|talk|delivery)\.html|miner-example\.json|src\/[a-zA-Z0-9_-]+\.(?:js|css)|assets\/[a-zA-Z0-9_-]+\.(?:webp|png|svg)|deck\/AdNet-AI\.(?:pdf|pptx))$/;
+const publicPath = /^\/(?:(?:index|lab|proposal|talk|delivery|demo)\.html|miner-example\.json|src\/[a-zA-Z0-9_-]+\.(?:js|css)|assets\/[a-zA-Z0-9_-]+\.(?:webp|png|svg)|deck\/AdNet-AI\.(?:pdf|pptx|mp4))$/;
 
 function serveFile(req,res,name) {
   if (name === '/') {
