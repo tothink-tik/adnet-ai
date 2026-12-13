@@ -54,12 +54,13 @@ function mechanismStory({cash,icon}){
     ['谁创造了新增订单？','渠道拿投流费，创作者分独立奖池。最大奖项取决于两轮对照试验。','改变复测结果']
    ];
    const selected=actors[actor];
-   return `<section class="nethero"><div class="subwrap"><div class="netart"><img src="assets/signal.webp" alt="广告创意连接到共享的模型计算与验证节点" fetchpriority="high"></div>
+   return `<section class="nethero"><div class="subwrap"><div class="netart"><img src="assets/orbit.webp" alt="广告创意连接到共享的模型计算与验证节点" fetchpriority="high"></div>
     <div class="herotext"><div class="neteyebrow"><i></i> BITTENSOR　 /　 BUILD A SUBNET</div>
     <h1>广告<span>共创</span>与<span>分发</span>子网</h1>
-    <p>创作者交付作品，矿工预测投放效果。<br>验证者用可复算的订单结果，决定谁的推荐更可信。</p>
+    <p>创作者交稿，矿工预测，验证者复算。<br>用扣除退款后的首购结果，衡量每个模型的推荐价值。</p>
     <div class="netactions">${link('creator','参与共创','netprimary')}${link('distribution','查看分发评审','netghost')}</div></div>
    </div></section>
+   <section class="subwrap" id="pulseHub" aria-label="共创任务和子网动态"></section>
    <section class="subwrap netmechanism">
    <div class="netsection"><div><div class="netsmall">PROTOCOL</div><h2>子网如何评判贡献</h2></div><span class="netstate"><i></i>模拟批次　/　未上链</span></div>
    <div class="protocols">${sections.map(([title,desc,open],i)=>`<a class="netdeck n${i}" href="#${tabs[i]}"><div class="nettype"><span>${glyph[i]}</span>${names[i]}<i>${up}</i></div><h3>${title}</h3><p>${desc}</p><div class="netfig">${infographics[i]}</div><div class="netcardfoot">${open} ${icon('arrow')}</div></a>`).join('')}</div>
@@ -70,7 +71,7 @@ function mechanismStory({cash,icon}){
    </section>`;
  }
  function credits(){
-   return `<div class="subwrap netcredits"><span>AdNet AI　/　tothink-tik　+　JamieX35</span><div><a href="lab.html">模型实验室</a><a href="proposal.html">阅读提案</a><a href="https://github.com/tothink-tik/adnet-ai">GitHub ${up}</a></div></div>`;
+   return `<div class="subwrap netcredits"><span>AdNet AI　/　tothink-tik　+　JamieX35</span><div><a href="talk.html">机制讲稿</a><a href="deck/AdNet-AI.pdf">路演 PDF</a><a href="lab.html">模型实验室</a><a href="proposal.html">阅读提案</a><a href="https://github.com/tothink-tik/adnet-ai">GitHub ${up}</a></div></div>`;
  }
  function overviewFigure(type){
 
@@ -114,6 +115,7 @@ function mechanismStory({cash,icon}){
      const x=await Rounds.run({mode,assets,seed:731,scene});
      if(x.state==='ready')Verdict.replay(x);
      report=x;
+     if(next==="conflict"||next==="omit")window.AdPulse?.push({kind:"risk",title:next==="conflict"?"两次复算不一致，暂停更新":"矿工漏答，取消本轮权重",detail:"分发评审模拟 · 切换正常复算，对照本轮结果。",href:"#distribution",action:"核对权重"});
    }catch{error='本轮未收齐答卷，请重新发题。';report=null;}
    finally{busy=false;draw();}
  }
@@ -150,7 +152,7 @@ function mechanismStory({cash,icon}){
  }
  function draw(){
    if(document.body.dataset.page!=='demo')return;
-   if(step<0){show.innerHTML=network()+credits();return;}
+   if(step<0){show.innerHTML=network()+credits();window.AdPulse?.mount();return;}
    const [left,right,cta]=[review,model,awards][step]();
    show.innerHTML=`<div class="subwrap mechanism">
     <div class="stlead"><div><a href="#demo">子网总览</a> <i>/</i> <b>评审机制</b></div>
@@ -177,7 +179,10 @@ function mechanismStory({cash,icon}){
    if(k==='version')revised=!!v;
    if(k==='scene')scene=v;
    if(k==='retry'||k==='mode'){run(['normal','omit','conflict'][v||0]);return;}
-   if(k==='trial')trial=v?500:700;
+   if(k==='trial'){
+     trial=v?500:700;
+     window.AdPulse?.push({kind:'reward',title:'复测结果已调整为 '+trial+' 单',detail:'效果奖试算 · 查看哪些团队还满足分奖条件。',href:'#bonus',action:'查看奖池'});
+   }
    draw();
  });
  return {draw,select};

@@ -212,3 +212,47 @@
  .co-lab .crtabs{gap:9px;flex-wrap:wrap}
  #content .co-lab .crtabs button{font-size:12px}
 }
+/* Action cue shared by the brief, the forecasting grid and the two-verifier check. */
+.co-lab .co-sheet>.crlist{margin-bottom:16px}
+.co-lab #coProtocol,.co-lab .co-sheet>.co-cue{margin-top:auto}
+#content .co-lab .co-cue{
+ --cue-accent:#80f8fc;--cue-edge:#65efff4d;
+ color:#f5fbff;position:relative;isolation:isolate;overflow:hidden;
+ background:radial-gradient(ellipse 51% 138% at 101% -15%,#8750ff44,transparent),
+ radial-gradient(ellipse 57% 114% at 0% 100%,#00bde825,transparent),#0a0e18;
+ border:1px solid #97b1f13d;border-radius:15px;padding:clamp(15px,1.45cqw,20px)
+}
+#content .co-lab .co-cue.co-frozen{--cue-accent:#ffc892;--cue-edge:#fa965433}
+.co-lab .co-cue::after{
+ content:"";position:absolute;inset:0 0 0 auto;width:42%;pointer-events:none;z-index:-1;
+ background-image:radial-gradient(#c6c6ff4a .85px,transparent 1px);background-size:13px 13px;
+ mask-image:linear-gradient(50deg,transparent 38%,black 105%)
+}
+.co-lab .co-marker{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.co-lab .co-marker i{width:7px;height:7px;border-radius:50%;background:var(--cue-accent);box-shadow:0 0 10px var(--cue-accent)}
+.co-lab .co-marker span{font-size:12px;font-weight:650;letter-spacing:.04em;color:var(--cue-accent)}
+.co-lab .co-marker b{font-size:16px;line-height:1.45;letter-spacing:-.015em;color:#fff}
+.co-lab .co-marker b::before{content:"";display:inline-block;vertical-align:-1px;width:1px;height:13px;margin:0 12px 0 4px;transform:skew(-20deg);background:var(--cue-edge)}
+#content .co-lab .co-cue .co-brief{color:#cbd7ec;margin:7px 0 14px;font-size:13px;line-height:1.7}
+.co-lab .co-cue .co-bottom{padding-top:0;gap:10px;flex-wrap:wrap}
+#content .co-lab .co-cue .co-bottom button.primary{
+ min-height:40px;color:#051723;background:var(--cue-accent);border-radius:10px;
+ font-size:14px;line-height:1.45;gap:9px;padding:9px 16px;white-space:normal;
+ box-shadow:0 0 17px -4px var(--cue-edge)
+}
+#content .co-lab .co-cue .co-bottom button.primary svg{color:inherit}
+#content .co-lab .co-cue .co-bottom button.text{color:#dee4ff;background:none;gap:6px;padding:7px 0}
+#content .co-lab .co-cue .co-bottom button.primary:hover:not(:disabled){background:#dfffff}
+#content .co-lab .co-cue .co-bottom button.text:hover{color:var(--cue-accent)}
+#content .co-lab .co-cue button:focus-visible{outline-color:#e2dcff}
+@container participant (max-width:570px){
+ #content .co-lab .co-cue{padding:14px 13px;border-radius:13px}
+ #content .co-lab .co-cue .co-bottom button.primary{padding:9px 11px;font-size:13px;gap:6px;min-height:42px}
+ .co-lab .co-marker b{font-size:15px}
+ .co-lab .co-cue .co-bottom{gap:7px}
+ .co-lab .co-sheet>.crlist{margin-bottom:12px}
+}
+@container participant (max-width:405px){
+ .co-lab .co-cue .co-bottom{justify-content:center;gap:3px}
+ .co-lab .co-cue .co-bottom button.primary{width:100%}
+}

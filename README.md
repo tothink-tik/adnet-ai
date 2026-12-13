@@ -4,7 +4,7 @@
 
 创作者提交授权广告，矿工预测各场景的净首购率，验证者用售后结果复核，广告商按效果付费。
 
-[子网总览](https://tothink-tik.github.io/adnet-ai/#demo)　 [阅读图文提案](https://tothink-tik.github.io/adnet-ai/proposal.html)　 [路演 PDF](deck/AdNet-AI.pdf)　 [下载 PowerPoint](deck/AdNet-AI.pptx)　 [下载完整源码](https://github.com/tothink-tik/adnet-ai/archive/refs/heads/main.zip)
+[参赛交付页](https://tothink-tik.github.io/adnet-ai/delivery.html)　 [机制讲稿与计时](https://tothink-tik.github.io/adnet-ai/talk.html)　 [子网总览](https://tothink-tik.github.io/adnet-ai/#demo)　 [阅读图文提案](https://tothink-tik.github.io/adnet-ai/proposal.html)　 [路演 PDF](deck/AdNet-AI.pdf)　 [下载 PowerPoint](deck/AdNet-AI.pptx)　 [下载完整源码](https://github.com/tothink-tik/adnet-ai/archive/refs/heads/main.zip)
 
 > **当前进度**　共创评审、分发评审与奖金试算可在线体验。本地原型支持三个矿工和两路复算。提供 Bittensor 测试网适配代码，尚未联网登记节点或提交权重。所有投放、订单、画像授权及金额均为模拟。
 
@@ -41,6 +41,8 @@
 以下用虚构品牌跃迹的 399 元 R1 跑鞋展示一批数据如何流转。A 拍公园慢跑时的缓震，B 拍提速时的透气，C 拍雨后路面的抓地。B1 的远景看不出鞋面设计，作者改用网眼特写，B2 补位入围。同一组候选广告在慢跑场景推荐 A1，在节奏训练场景推荐 B2。即使 B2 获得推荐，如果复测没有多带来净首购，它也拿不到效果奖。
 
 **跑鞋只用于演示。** 项目交付的是广告共创与分发机制。其他商品需重新定义场景、素材、成交窗口和基线，并用该商品的数据重新验证。文中的预测值、收入和成本均为试算，尚无真实客户业绩。
+
+[子网首页](https://tothink-tik.github.io/adnet-ai/)可按共创者、矿工、验证者选择任务。点击右上角的铃铛，按评审、模型、分奖或异常查看动态并回到对应工作区。推送来自当前标签页的模拟操作或手动触发的样例，最多保留最近 60 条，不读取系统通知。
 
 [共创工作区](https://tothink-tik.github.io/adnet-ai/#creator)保留作品版本与授权，[子网评判台](https://tothink-tik.github.io/adnet-ai/#jury)复查预测和售后回单，[投流试算](https://tothink-tik.github.io/adnet-ai/#flow)核对渠道分账与画像变化，[广告主工作台](https://tothink-tik.github.io/adnet-ai/#overview)支持创建活动和导出账单。
 

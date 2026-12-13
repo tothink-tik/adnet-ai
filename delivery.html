@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#060914">
+  <title>参赛交付页 | AdNet AI 广告共创与分发子网</title>
+  <meta name="description" content="AdNet AI 的 Bittensor 子网提案、交互原型、源代码和路演材料。按报名表顺序打开或复制四项参赛链接。">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <style>
+    :root{color-scheme:dark;--ink:#060914;--cyan:#51f5e3;--pink:#ff67d4;--rule:#242d44;--secondary:#adbad4}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--ink);color:#f5f8ff;font:15px/1.5 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+    main{max-width:1160px;padding:0 44px 32px;margin:auto}
+    h1,h2,h3,p,ol{margin:0}
+    a{color:inherit;text-decoration:none}
+    a:hover{color:var(--cyan)}
+    :focus-visible{outline:2px solid var(--pink);outline-offset:4px}
+    svg{width:18px;height:18px;flex:none;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+    .symbols{position:absolute;width:0;height:0}
+    header{position:relative;isolation:isolate;padding:25px 0 30px}
+    header img{position:absolute;z-index:-1;height:113%;width:65%;inset:-2% 0 auto auto;object-fit:contain;object-position:center right;pointer-events:none;mask-image:linear-gradient(90deg,transparent 0%,#000 53%,#000 89%,transparent 100%),linear-gradient(transparent,#000 10%,#000 78%,transparent 100%);mask-composite:intersect}
+    .brand,.top,.team,.heading,li,.links,.btn,footer{display:flex;align-items:center}
+    .brand{gap:9px;font:800 23px/1 "Segoe UI",sans-serif;letter-spacing:-1px}
+    .brand svg{width:29px;height:29px;color:var(--cyan);fill:currentColor;stroke:none}
+    .brand b,.number{color:var(--cyan)}
+    .kicker,.number{font:600 12px/1.3 Consolas,"Courier New",monospace;letter-spacing:.08em}
+    .kicker{color:#b9c9ec;padding-left:20px;border-left:1px solid #374058;margin-left:20px}
+    h1{font-size:clamp(33px,4.5vw,54px);letter-spacing:-.045em;line-height:1.24;margin:38px 0 15px}
+    h1 em{font-style:normal;color:var(--cyan)}
+    .team{gap:12px;color:var(--secondary);font-size:14px}
+    .team span{font-weight:bold;color:var(--pink)}
+    .heading,footer{justify-content:space-between;gap:16px}
+    .heading{padding:15px 0;border-bottom:1px solid #374058}
+    h2{font-size:21px;letter-spacing:.015em}
+    .heading p,footer p{font-size:13px;color:var(--secondary)}
+    ol{padding:0;list-style:none;counter-reset:links}
+    li{padding:20px 0;border-bottom:1px solid var(--rule);gap:20px;counter-increment:links}
+    .number:before{content:counter(links,decimal-leading-zero)}
+    h3{width:175px;font-size:17px;font-weight:600}
+    .url{color:#b9c9e0;font:14px/1.55 Consolas,"Courier New",monospace;overflow-wrap:anywhere;user-select:all}
+    .url:hover{text-decoration:underline;text-underline-offset:3px}
+    .links{gap:10px;margin-left:auto;flex:none}
+    .btn{gap:8px;justify-content:center;background:transparent;border:1px solid #344058;border-radius:9px;min-height:40px;padding:0 16px;font-family:inherit;font-size:14px;line-height:1.2;font-weight:600;color:inherit;cursor:pointer;white-space:nowrap}
+    .btn:hover{color:white;border-color:#7385ac;background:#182236}
+    button.btn{color:var(--cyan);border-color:#275453;background:#0b242a;min-width:103px}
+    button.btn:hover,button.btn[data-ok]{border-color:var(--cyan);background:var(--cyan);color:#051321}
+    .btn .done,.btn[data-ok] .copy{display:none}
+    .btn[data-ok] .done{display:block}
+    footer{padding-top:24px}
+    footer .btn{border-color:transparent;background:#171e34}
+    footer svg{color:var(--pink)}
+    #status:not(:empty){position:fixed;bottom:22px;left:50%;transform:translateX(-50%);width:max-content;max-width:91vw;padding:11px 18px;border:1px solid #416377;border-radius:10px;background:#122339;color:white;box-shadow:0 4px 25px #0006;font-size:14px;pointer-events:none}
+    @media(max-width:1010px){
+      main{padding-inline:30px}
+      li{display:grid;grid-template-columns:auto 1fr auto;gap:2px 15px;padding:14px 0}
+      h3{width:auto}
+      .url{grid-column:2;font-size:13px}
+      .links{grid-area:1/3/3/4}
+      header img{height:100%;width:58%}
+    }
+    @media(max-width:720px){
+      main{padding-inline:18px}
+      header{padding:20px 0}
+      header img{width:53%;height:98%;object-fit:cover;object-position:81% 50%;opacity:.65;mask-image:linear-gradient(90deg,transparent 0%,#000 78%,transparent 100%),linear-gradient(transparent,#000 18%,transparent 91%)}
+      .brand{font-size:20px}
+      .brand svg{width:24px;height:24px}
+      .kicker{font-size:10px;letter-spacing:.04em;max-width:105px;padding-left:12px;margin-left:12px}
+      h1{font-size:clamp(25px,6.6vw,35px);margin:28px 0 9px;text-shadow:0 2px 10px #000}
+      .team{font-size:12px;gap:8px}
+      .heading{padding:8px 0 12px}
+      h2{font-size:17px}
+      .heading p{font-size:11px}
+      li{gap:6px 9px;padding:11px 0}
+      h3{font-size:15px}
+      .url{grid-column:1/-1;font-size:12px;line-height:1.35}
+      .links{grid-area:auto;gap:6px}
+      .btn{padding:0 11px;gap:4px;font-size:13px;min-height:38px}
+      .btn svg{width:15px;height:15px}
+      button.btn{min-width:84px}
+      footer{flex-direction:column-reverse;align-items:flex-start;padding-top:18px}
+      footer .links{margin-left:0;width:100%}
+      footer .btn{flex:1}
+      footer p{font-size:12px}
+    }
+    @media(max-width:420px){
+      .links .btn span.extra{display:none}
+      button.btn{min-width:71px}
+      .btn{padding-inline:8px}
+      .number{font-size:11px}
+      .heading p{letter-spacing:-.02em}
+    }
+    @media(max-width:355px){
+      main{padding-inline:12px}
+      li{column-gap:6px}
+      .links .btn svg{display:none}
+      h3{font-size:14px}
+      .heading p{max-width:130px;text-align:right}
+    }
+  </style>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="open" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5a2 2 0 0 1 2-2h9"/></symbol>
+    <symbol id="done" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+    <symbol id="paper" viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5zM14 3v5h5M9 12h6M9 16h4"/></symbol>
+    <symbol id="slides" viewBox="0 0 24 24"><path d="M2 4h20M4 4v12h16V4M12 16v5M8 21h8M8 12l3-3 2 2 3-3"/></symbol>
+  </svg>
+  <main>
+    <header>
+      <img src="assets/orbit.webp" alt="" fetchpriority="high">
+      <div class="top">
+        <a class="brand" href="./" aria-label="AdNet AI 子网总览"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 1 39 11 20 21 1 11zM1 19l5-2.7 14 7.4 14-7.4 5 2.7-19 10zM1 27l5-2.7 14 7.4 14-7.4 5 2.7-19 10z"/></svg><span>AdNet <b>AI</b></span></a>
+        <div class="kicker">BITTENSOR / BUILD A SUBNET</div>
+      </div>
+      <h1>广告<em>共创</em>与<em>分发</em>子网</h1>
+      <p class="team">tothink-tik <span>×</span> JamieX35</p>
+    </header>
+    <div class="heading">
+      <h2>参赛交付页</h2>
+      <p>按报名表顺序复制下方链接</p>
+    </div>
+    <ol>
+      <li>
+        <span class="number" aria-hidden="true"></span><h3>Ideathon 提案</h3>
+        <a class="url" href="https://tothink-tik.github.io/adnet-ai/proposal.html" target="_blank" rel="noopener">https://tothink-tik.github.io/adnet-ai/proposal.html</a>
+        <div class="links">
+          <a class="btn" href="https://tothink-tik.github.io/adnet-ai/proposal.html" target="_blank" rel="noopener" aria-label="打开Ideathon 提案">打开<svg aria-hidden="true"><use href="#open"/></svg></a>
+          <button type="button" class="btn" aria-label="复制Ideathon 提案链接"><svg class="copy" aria-hidden="true"><use href="#copy"/></svg><svg class="done" aria-hidden="true"><use href="#done"/></svg><span>复制<span class="extra">链接</span></span></button>
+        </div>
+      </li>
+      <li>
+        <span class="number" aria-hidden="true"></span><h3>项目原型 MVP</h3>
+        <a class="url" href="https://tothink-tik.github.io/adnet-ai/" target="_blank" rel="noopener">https://tothink-tik.github.io/adnet-ai/</a>
+        <div class="links">
+          <a class="btn" href="https://tothink-tik.github.io/adnet-ai/" target="_blank" rel="noopener" aria-label="打开项目原型 MVP">打开<svg aria-hidden="true"><use href="#open"/></svg></a>
+          <button type="button" class="btn" aria-label="复制项目原型 MVP链接"><svg class="copy" aria-hidden="true"><use href="#copy"/></svg><svg class="done" aria-hidden="true"><use href="#done"/></svg><span>复制<span class="extra">链接</span></span></button>
+        </div>
+      </li>
+      <li>
+        <span class="number" aria-hidden="true"></span><h3>项目源代码</h3>
+        <a class="url" href="https://github.com/tothink-tik/adnet-ai" target="_blank" rel="noopener">https://github.com/tothink-tik/adnet-ai</a>
+        <div class="links">
+          <a class="btn" href="https://github.com/tothink-tik/adnet-ai" target="_blank" rel="noopener" aria-label="打开项目源代码">打开<svg aria-hidden="true"><use href="#open"/></svg></a>
+          <button type="button" class="btn" aria-label="复制项目源代码链接"><svg class="copy" aria-hidden="true"><use href="#copy"/></svg><svg class="done" aria-hidden="true"><use href="#done"/></svg><span>复制<span class="extra">链接</span></span></button>
+        </div>
+      </li>
+      <li>
+        <span class="number" aria-hidden="true"></span><h3>路演 Demo · PDF</h3>
+        <a class="url" href="https://tothink-tik.github.io/adnet-ai/deck/AdNet-AI.pdf" target="_blank" rel="noopener">https://tothink-tik.github.io/adnet-ai/deck/AdNet-AI.pdf</a>
+        <div class="links">
+          <a class="btn" href="https://tothink-tik.github.io/adnet-ai/deck/AdNet-AI.pdf" target="_blank" rel="noopener" aria-label="打开路演 Demo · PDF">打开<svg aria-hidden="true"><use href="#open"/></svg></a>
+          <button type="button" class="btn" aria-label="复制路演 Demo · PDF链接"><svg class="copy" aria-hidden="true"><use href="#copy"/></svg><svg class="done" aria-hidden="true"><use href="#done"/></svg><span>复制<span class="extra">链接</span></span></button>
+        </div>
+      </li>
+    </ol>
+    <footer>
+      <p>原型使用模拟数据，尚未部署至 Bittensor 链上。</p>
+      <div class="links">
+        <a class="btn" href="talk.html"><svg aria-hidden="true"><use href="#paper"/></svg>机制讲解稿</a>
+        <a class="btn" href="deck/AdNet-AI.pptx" download><svg aria-hidden="true"><use href="#slides"/></svg>下载 PPTX</a>
+      </div>
+    </footer>
+  </main>
+  <div id="status" role="status" aria-live="polite"></div>
+  <script>
+    const statusBox = document.getElementById('status');
+    let statusTimer;
+    document.querySelectorAll('li button').forEach(button => {
+      const row = button.closest('li');
+      const url = row.querySelector('.url');
+      const title = row.querySelector('h3').textContent;
+      const label = button.querySelector('span');
+      const initial = label.cloneNode(true);
+      let resetTimer;
+      button.addEventListener('click', async () => {
+        let ok = false;
+        try {
+          await navigator.clipboard.writeText(url.href);
+          ok = true;
+        } catch {
+          const selection = window.getSelection();
+          const range = document.createRange();
+          range.selectNodeContents(url);
+          selection.removeAllRanges();
+          selection.addRange(range);
+          try { ok = document.execCommand('copy'); } catch {}
+          if (ok) selection.removeAllRanges();
+        }
+        clearTimeout(statusTimer);
+        clearTimeout(resetTimer);
+        button.toggleAttribute('data-ok', ok);
+        label.textContent = ok ? '已复制' : '已选中';
+        statusBox.textContent = ok ? title + '链接已复制' : '链接已选中，请手动复制。';
+        resetTimer = setTimeout(() => {
+          button.removeAttribute('data-ok');
+          label.replaceChildren(...initial.cloneNode(true).childNodes);
+        }, 2200);
+        statusTimer = setTimeout(() => { statusBox.textContent = ''; }, ok ? 2200 : 5000);
+      });
+    });
+  </script>
+</body>
+</html>

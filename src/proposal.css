@@ -1,5 +1,5 @@
 body{background:#fff}
-.hero{background-color:#1a1428;background-image:url('../assets/signal.webp');background-size:auto 128%;background-position:93% center;background-repeat:no-repeat;color:white;isolation:isolate;position:relative}
+.hero{background-color:#1a1428;background-image:url('../assets/orbit.webp');background-size:auto 128%;background-position:93% center;background-repeat:no-repeat;color:white;isolation:isolate;position:relative}
 .hero:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#030810 0%,#030810 27%,#030810eb 33%,transparent 60%,transparent 92%,#130e20 100%)}
 .hero>.shell{padding:74px 0 54px}
 .hero h1{font-size:clamp(37px,4vw,62px);font-weight:800;letter-spacing:-.045em;line-height:1.22;margin:20px 0}
@@ -48,16 +48,16 @@ footer{padding:19px 0 40px;border-top:1px solid #dfe6e4}
 @media print{header,.toc,.launch,.return-home,.hero:before{display:none}.read{display:block;padding:0}.hero{background:none!important;color:#000}.hero p,.hero small,.eyebrow{color:#000}.hero>.shell{padding:0 0 24px}.copy{font-size:11pt}.copy h2,.copy h3{break-after:avoid}tr,figure,pre{break-inside:avoid}.copy table{min-width:0}.copy td,.copy th{font-size:9pt;padding:4px 6px}.tableholder{overflow:visible}.copy pre{white-space:pre-wrap}*{print-color-adjust:exact}}
 .process li:not(:last-child):after{content:"↓";position:absolute;color:var(--acid);bottom:-12px;left:4px;font-size:17px}
 .process li span{line-height:1.5}.process li{border-top-color:#464157}
-:root{--acid:#acfacb;--night:#101721;--ink:#131921;--muted:#576379;--green:#5749cb}
+:root{--acid:#51f5e3;--night:#101721;--ink:#131921;--muted:#576379;--green:#5749cb}
 header{background:#0a0e15;color:white;border-bottom:1px solid #ffffff1f}
 header .brand{color:white;font-size:25px;font-weight:800}header .brand svg,header .brand span{color:var(--acid)}
 .mast .links a{color:#e6edf3}.mast .links a:hover{color:var(--acid)}.mast .links .github{background:#232c39;border-color:#475669}
-.hero{background-color:#030810;background-size:auto 102%;background-position:98% center}
+.hero{background-color:#01040d;background-size:auto 115%;background-position:94% center}
 .hero:before{background:linear-gradient(90deg,#030810 20%,#030810fc 33%,#030810a6 45%,transparent 63%)}
 .hero p{font-size:17px;max-width:455px;color:#c2cbd8}.hero h1{font-size:clamp(30px,3.7vw,57px)}
 .hero small{color:#afbacc}.hero>.shell{padding-block:65px}
 .launch a,.return-home{background:#252f3e}.launch a:hover,.return-home:hover{background:var(--acid)}
 .process{background:var(--night)}.copy blockquote{background:#f2f3f8;border-left-color:#8e80e8}
 @media(max-width:1050px){.hero{background-size:auto 86%;background-position:100% 50%}.hero p{width:44%}.hero:before{background:linear-gradient(90deg,#030810 19%,#030810bf 39%,transparent 61%)}}
-@media(max-width:790px){.mast{height:auto;gap:15px}.hero{background-position:center bottom;background-size:0 auto}.hero>.shell{padding:28px 0 24px}.hero:before{background:none}.hero p{width:100%;max-width:none;margin-bottom:12px}.hero p:after{content:"";display:block;margin:auto;height:min(65vw,289px);background:url('../assets/signal.webp') no-repeat right center/auto 100%}.hero h1{font-size:clamp(27px,7vw,36px)}.launch a{font-size:13px}.hero small{margin-top:19px;font-size:12px}}
+@media(max-width:790px){.mast{height:auto;gap:15px}.hero{background-position:center bottom;background-size:0 auto}.hero>.shell{padding:28px 0 24px}.hero:before{background:none}.hero p{width:100%;max-width:none;margin-bottom:12px}.hero p:after{content:"";display:block;margin:auto;height:min(65vw,289px);background:url('../assets/orbit.webp') no-repeat right center/auto 100%}.hero h1{font-size:clamp(27px,7vw,36px)}.launch a{font-size:13px}.hero small{margin-top:19px;font-size:12px}}
 @media print{.hero:before,.hero p:after{display:none}}
