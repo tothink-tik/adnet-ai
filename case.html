@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AdNet AI | 跑鞋广告共创机制演示</title>
+<meta name="description" content="领取跑鞋创作任务，限权送审，追踪试投与复测分成。">
+<script>if(['#review','#score','#settle'].includes(location.hash))location.replace('lab.html'+location.hash)</script>
+<link rel="stylesheet" href="src/desk.css">
+<link rel="stylesheet" href="src/studio.css">
+<link rel="stylesheet" href="src/jury.css">
+<link rel="stylesheet" href="src/creator.css">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+</head>
+<body>
+<div id="story" hidden></div>
+<aside class="rail">
+  <a class="brand" href="index.html" aria-label="AdNet AI 首页"><svg viewBox="0 0 44 42" width="38" height="36" fill="none" aria-hidden="true"><path d="M4 35 20 6l17 29H23l-4-7" stroke="currentColor" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="38" cy="9" r="5" fill="#ee6a27"/></svg>AdNet<span>AI</span></a>
+  <div class="workspace"><div class="avatar" id="brandMark">跃</div><div><b id="brandName">跃迹运动</b><small id="role">广告主工作区</small></div></div>
+  <button type="button" class="tour" id="tour" data-act="nav" data-index="flow">完整机制演示</button>
+  <div class="sideTitle">工作区</div>
+  <nav id="menu" aria-label="切换工作区"></nav>
+  <div class="links" id="links"></div>
+  <div class="by">tothink-tik　/　JamieX35</div>
+</aside>
+<main>
+  <header class="top">
+    <div class="current"><span id="tag"></span><select id="campaigns" aria-label="切换广告活动"></select></div>
+    <div class="group">
+      <span class="demo">模拟环境</span><button class="mood" id="mood" data-act="theme" aria-label="切换深浅主题"></button>
+      <button class="outline" data-act="export" id="export">导出报表</button>
+      <button class="primary" data-act="create" id="create">新建广告</button>
+    </div>
+  </header>
+  <div class="pad">
+   <div id="titleBar"></div>
+   <div id="content"></div>
+   <footer><span>演示活动只保存在当前浏览器会话。使用模拟订单，不产生真实投放或扣费。</span><a href="proposal.html">查看计费规则</a></footer>
+  </div>
+</main>
+<dialog id="modal" aria-label="活动操作"></dialog>
+<div id="toast" role="status" hidden></div>
+<script src="src/ledger.js"></script>
+<script src="src/subnet.js"></script>
+<script src="src/market.js"></script>
+<script src="src/campaign.js"></script>
+<script src="src/journey.js"></script>
+<script src="src/guide.js"></script>
+<script src="src/verdict.js"></script>
+<script src="src/round.js"></script>
+<script src="src/receipts.js"></script>
+<script src="src/jury.js"></script>
+<script src="src/creator.js"></script>
+<script src="src/story.js"></script>
+<script src="src/desk.js"></script>
+</body>
+</html>

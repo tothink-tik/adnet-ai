@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AdNet AI 现场挑战</title>
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="src/challenge.css">
+</head>
+<body>
+<main>
+<header><a href="case.html#distribution">‹　返回分发评审</a><span>AdNet AI　 /　 现场挑战</span><span>合成数据　 ·　 本地复算</span></header>
+<section class="lead">
+<div><p id="batch">R1　/　预测挑战</p>
+<h1>你能比三个模型选得更准吗？</h1>
+<div>每个场景有三条跑鞋广告。填入你预测的净首购率，和模型一起接受 9,000 条留出样本的检验。</div></div>
+</section>
+<div class="cols">
+<form id="entry">
+<h2>你的预测 <small>单位为 %</small></h2>
+<p>每 100 人看完广告，预计有几人首次购买且未退款？九项独立填写。</p>
+<div class="grid" id="inputs"></div>
+<div class="row tools"><button type="button" id="example">填入示例</button><button type="button" id="flat">全部填 5%</button><button type="button" id="blank">清空</button></div>
+<button class="primary" id="submit">提交预测，加入本轮</button>
+<output id="hint" role="status">先试试预填的九个值，再修改其中一项。</output>
+</form>
+<section class="score">
+<div class="row between"><h2>模型成绩</h2><button id="fresh" type="button">换一批样本</button></div>
+<div id="scoreboard" aria-live="polite"></div>
+<div id="scenes" aria-label="广告位场景"></div>
+<div id="picks"></div>
+</section>
+</div>
+<footer><details><summary>复核算法和样本</summary><p>内置模型用 18,000 条合成数据估计概率。参与者提交的九个数值按场景逐行排列，保存时除以 100。重算使用与训练集分开的 9,000 条合成记录。样本由批次号决定，同一批次可以反复练习，不能用这个排名证明真实效果。</p>
+<p>两种方法分别按记录和分组计算 Brier 误差，即预测概率与净首购结果（0 或 1）之间的均方误差。提交必须完整。两次误差保留九位小数仍不一致就冻结。改进分为 max(0, 1 − 模型误差 ÷ 基线误差)，按各模型改进分所占比例分配推荐权重。所有模型均无改善则保留商家原版。</p>
+<p>同一账号和原版对照的净首购差异另行复测，推荐权重不直接兑换现金。导出的记录包含样本编号、九项预测、两种算法的误差、权重和选片结果，不含真实订单。</p></details>
+<div class="row"><button id="reset">恢复首轮</button><button id="save">导出复算记录</button></div></footer>
+</main>
+<script src="src/subnet.js"></script>
+<script src="src/challenge.js"></script>
+</body></html>

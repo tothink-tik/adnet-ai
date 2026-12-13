@@ -68,3 +68,7 @@ body[data-page=jury] .copy{overflow-wrap:anywhere;max-width:100%}
 .stphoto:has(.stforecast):after{background:linear-gradient(#18112555,transparent 24%,#13102425 35%,#0f0d1be8 93%)}
 @media(min-width:971px) and (max-height:820px){#story header{height:58px}.stlead{margin:14px 0}.stlead h2{font-size:25px}.stbody,.stphoto,.stdark{padding:24px 29px}.stbody h1{font-size:26px}.stbody p{margin-bottom:12px}.staction{margin-top:11px}.stnote{margin:12px 0 7px}.strow{margin:8px 0}.stgrade{margin:9px 0}#story footer{margin:12px 0}.staward img{height:116px}}
 @media(max-width:720px){.stphoto figcaption>div:first-child{color:white;text-shadow:0 1px 3px #121020}.stphoto:after{background:linear-gradient(#16122455,transparent 30%,#17112138 50%,#100a25dd 100%)}}
+
+#story header .play-live{color:#5331c6;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:620px){#story header{height:auto;min-height:60px;padding:10px 0;gap:8px;flex-wrap:wrap}#story header>div{gap:12px;flex-wrap:wrap}#story header .brand{max-width:max-content}#story header>div a:last-child{display:inline}}
+@media(max-width:460px){#story header>div{width:100%;justify-content:space-between;gap:4px}#story header .stflag{display:block;position:absolute;right:14px;top:16px;font-size:11px;margin:0}}

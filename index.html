@@ -1,57 +1,34 @@
 <!doctype html>
-<html lang="zh-CN">
-<head>
+<html lang="zh-CN"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AdNet AI | 跑鞋广告共创机制演示</title>
-<meta name="description" content="领取跑鞋创作任务，限权送审，追踪试投与复测分成。">
-<script>if(['#review','#score','#settle'].includes(location.hash))location.replace('lab.html'+location.hash)</script>
-<link rel="stylesheet" href="src/desk.css">
-<link rel="stylesheet" href="src/studio.css">
-<link rel="stylesheet" href="src/jury.css">
-<link rel="stylesheet" href="src/creator.css">
+<title>AdNet AI 广告共创、分发与验证子网</title>
+<meta name="description" content="品牌开放征稿，多个 AI 模型按场景推荐广告，验证者复核效果后按贡献分奖。">
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-</head>
-<body>
-<div id="story" hidden></div>
-<aside class="rail">
-  <a class="brand" href="#demo" aria-label="AdNet AI 首页"><svg viewBox="0 0 44 42" width="38" height="36" fill="none" aria-hidden="true"><path d="M4 35 20 6l17 29H23l-4-7" stroke="currentColor" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="38" cy="9" r="5" fill="#ee6a27"/></svg>AdNet<span>AI</span></a>
-  <div class="workspace"><div class="avatar" id="brandMark">跃</div><div><b id="brandName">跃迹运动</b><small id="role">广告主工作区</small></div></div>
-  <button type="button" class="tour" id="tour" data-act="nav" data-index="flow">完整机制演示</button>
-  <div class="sideTitle">工作区</div>
-  <nav id="menu" aria-label="切换工作区"></nav>
-  <div class="links" id="links"></div>
-  <div class="by">tothink-tik　/　JamieX35</div>
-</aside>
-<main>
-  <header class="top">
-    <div class="current"><span id="tag"></span><select id="campaigns" aria-label="切换广告活动"></select></div>
-    <div class="group">
-      <span class="demo">模拟环境</span><button class="mood" id="mood" data-act="theme" aria-label="切换深浅主题"></button>
-      <button class="outline" data-act="export" id="export">导出报表</button>
-      <button class="primary" data-act="create" id="create">新建广告</button>
-    </div>
-  </header>
-  <div class="pad">
-   <div id="titleBar"></div>
-   <div id="content"></div>
-   <footer><span>演示活动只保存在当前浏览器会话。使用模拟订单，不产生真实投放或扣费。</span><a href="proposal.html">查看计费规则</a></footer>
-  </div>
+<link rel="stylesheet" href="src/network.css">
+</head><body>
+<header><div class="wrap line">
+<a href="#task" class="brand"><svg width="35" height="35" fill="none" viewBox="0 0 44 42" aria-hidden="true"><path d="M4 35 20 6l17 29H23l-4-7" stroke="#6744e7" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="38" cy="9" r="5" fill="#ec6824"/></svg>AdNet<span>AI</span></a>
+<div class="status">本地模拟　/　未上链</div>
+<nav><a href="case.html">单品深度案例</a><a href="proposal.html">机制提案</a><a href="deck/AdNet-AI.pdf">演示 PDF ↗</a></nav>
+</div></header>
+<section class="hero" id="hero"><div class="wrap">
+<div class="kicker">BITTENSOR　/　BUILD A SUBNET</div>
+<h1>AdNet AI<br><span>广告共创、分发与验证子网</span></h1>
+<p>品牌公开征稿，多个 AI 模型按场景推荐广告。<br>验证者复算效果，创作者按新增首购分奖。</p>
+<div class="actions"><button class="lime" id="newTask">＋ 新建品牌任务</button><button class="glass" data-go="review">体验示例　→</button></div>
+</div></section>
+<main class="wrap">
+<div class="stepper" id="steps" aria-label="任务流程"></div>
+<div id="content"></div>
+<div class="foot line"><span>tothink-tik　 /　 JamieX35</span><span>合成订单和模拟授权，仅在当前页面计算，不产生实际投放或付款。</span></div>
 </main>
-<dialog id="modal" aria-label="活动操作"></dialog>
-<div id="toast" role="status" hidden></div>
+<dialog id="modal" aria-labelledby="dialogTitle"></dialog>
+<div id="notice" role="status" hidden></div>
 <script src="src/ledger.js"></script>
 <script src="src/subnet.js"></script>
 <script src="src/market.js"></script>
-<script src="src/campaign.js"></script>
-<script src="src/journey.js"></script>
-<script src="src/guide.js"></script>
 <script src="src/verdict.js"></script>
-<script src="src/round.js"></script>
-<script src="src/receipts.js"></script>
-<script src="src/jury.js"></script>
-<script src="src/creator.js"></script>
-<script src="src/story.js"></script>
-<script src="src/desk.js"></script>
-</body>
-</html>
+<script src="src/universal.js"></script>
+<script src="src/network.js"></script>
+</body></html>

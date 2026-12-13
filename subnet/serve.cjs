@@ -177,11 +177,11 @@ const media = {
   '.png':'image/png', '.webp':'image/webp', '.svg':'image/svg+xml',
   '.pdf':'application/pdf', '.pptx':'application/vnd.openxmlformats-officedocument.presentationml.presentation'
 };
-const publicPath = /^\/(?:(?:index|lab|proposal)\.html|miner-example\.json|src\/[a-zA-Z0-9_-]+\.(?:js|css)|assets\/[a-zA-Z0-9_-]+\.(?:webp|png|svg)|deck\/AdNet-AI\.(?:pdf|pptx))$/;
+const publicPath = /^\/(?:(?:index|lab|proposal|challenge|case)\.html|miner-example\.json|src\/[a-zA-Z0-9_-]+\.(?:js|css)|assets\/[a-zA-Z0-9_-]+\.(?:webp|png|svg)|deck\/AdNet-AI\.(?:pdf|pptx))$/;
 
 function serveFile(req,res,name) {
   if (name === '/') {
-    res.writeHead(302, {Location:'/index.html#demo'});
+    res.writeHead(302, {Location:'/index.html#task'});
     return res.end();
   }
   if (!publicPath.test(name)) throw problem(404,'无此页面。');
@@ -321,8 +321,8 @@ function main() {
       server.close();
       return;
     }
-    const url = origin + '/index.html#jury';
-    console.log('AdNet AI 双评审台  ' + url);
+    const url = origin + '/index.html#task';
+    console.log('AdNet AI 广告共创、分发与验证子网  ' + url);
     console.log('仅使用本机合成数据，无需钱包。按 Ctrl+C 关闭。');
     if (process.platform === 'win32' && process.argv.includes('--open') && process.env.SystemRoot) {
       const child = require('node:child_process').spawn(path.join(process.env.SystemRoot,'explorer.exe'),

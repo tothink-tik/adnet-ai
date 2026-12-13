@@ -78,7 +78,7 @@ function mechanismStory({cash,icon}){
  function draw(){
    if(document.body.dataset.page!=='demo')return;
    const [left,right,cta]=[review,model,awards][step]();
-   show.innerHTML=`<header><a class="brand" href="#demo">${document.querySelector('.rail .brand').innerHTML}</a><div><span class="stflag">模拟数据　/　未上链</span><a href="#creator">共创工作区</a><a href="#jury">评判台</a><a href="proposal.html">提案</a><a href="deck/AdNet-AI.pdf">路演稿</a></div></header>
+   show.innerHTML=`<header><a class="brand" href="index.html" aria-label="返回广告子网">${document.querySelector('.rail .brand').innerHTML}</a><div><span class="stflag">模拟数据　/　未上链</span><a class="play-live" href="challenge.html">现场挑战</a><a href="#creator">共创工作区</a><a href="#jury">评判台</a><a href="proposal.html">提案</a><a href="deck/AdNet-AI.pdf">路演稿</a></div></header>
     <div class="stlead"><div><small>BITTENSOR　 /　 BUILD A SUBNET</small><h2>广告共创与分发子网</h2></div>
     <div class="sttabs">${['共创评审','分发评审','奖金试算'].map((name,i)=>act('step',name,i,i===step?'selected':'')).join('')}</div></div>
     <div class="stgrid">${left}<div class="stbody"><div>${right}</div><div class="staction">${cta}</div></div></div>

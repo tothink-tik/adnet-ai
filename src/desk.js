@@ -34,7 +34,7 @@ const btn=(action,caption,css='',idx='')=>`<button type="button" class="${css}" 
 const go=(target,name)=>btn('nav',name+icon('arrow'),'text',target);
 const modal=$('modal');
 $('menu').innerHTML=Object.keys(menu).filter(p=>p!=='flow').map(p=>btn('nav',icon(p)+menu[p],'',p)).join('');
-$('links').innerHTML=[['lab','lab.html','模型实验室'],['book','proposal.html','机制提案'],['deck','deck/AdNet-AI.pdf','路演材料'],['launch','https://github.com/tothink-tik/adnet-ai','GitHub']].map(([k,url,l])=>`<a href="${url}">${icon(k)}${l}</a>`).join('');
+$('links').innerHTML=[['lab','lab.html','模型实验室'],['book','proposal.html','机制提案'],['deck','deck/AdNet-AI.pdf','路演材料'],['launch','https://github.com/tothink-tik/adnet-ai/tree/ideathon-stage-20261213#readme','GitHub']].map(([k,url,l])=>`<a href="${url}">${icon(k)}${l}</a>`).join('');
 $('export').innerHTML=icon('export')+'导出报表';$('create').innerHTML=icon('plus')+'新建广告';
 let timer;
 function notify(message){clearTimeout(timer);$('toast').textContent=message;$('toast').hidden=false;timer=setTimeout(()=>$('toast').hidden=true,3500);}
