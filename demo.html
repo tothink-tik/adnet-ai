@@ -20,7 +20,53 @@ small,nav,footer,.muted,.hint{color:var(--low);font-size:14px}.eyebrow{color:var
 .primary{background:var(--cyan);color:#071722;border-color:var(--cyan)}.primary:hover{background:#adfff4}
 .secondary:hover,button:hover{background:#202c46}.actions{gap:10px}
 .feature,.trial{display:grid;grid-template-columns:minmax(0,1.57fr) minmax(0,1fr);gap:clamp(20px,3vw,45px);align-items:center}
-video{display:block;width:100%;aspect-ratio:1.6;border-radius:15px;background:#040714;border:1px solid #313849}
+#pitch{min-width:0;--edge:#303d59}
+#pitch [hidden]{display:none!important}
+.screen{position:relative;aspect-ratio:16/9;width:100%;overflow:hidden;background:#050913;border-radius:14px;border:1px solid var(--edge)}
+.screen video,.screen img{display:block;width:100%;height:100%;object-fit:contain}
+.screen img{touch-action:pan-y;user-select:none;-webkit-user-drag:none}
+#slide[role=button]{cursor:pointer}
+#slide[role=button]:focus-visible{outline:3px solid var(--cyan);outline-offset:-4px}
+#pitch button{min-height:41px;display:flex;align-items:center;justify-content:center;gap:7px;font-family:inherit;font-size:14px;line-height:1.25}
+#pitch button:focus-visible,#pitch a:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+#pitch button:disabled{cursor:default;opacity:.43}
+#pitch .paging button{background:#182444;border-color:#43577e;padding:8px 13px}
+#pitch .paging button:hover:not(:disabled),#full:hover{border-color:var(--cyan);background:#223657}
+#pitch svg{height:17px;width:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+#pitch .bar,#pitch .paging,#pitch .tools{display:flex;align-items:center;gap:9px}
+#pitch .bar{justify-content:space-between;flex-wrap:wrap;margin-top:13px}
+#pitch .paging{gap:10px}
+#pageNo{font:600 15px/1.3 Consolas,monospace;color:var(--cyan);min-width:56px;text-align:center}
+#full{padding-inline:12px;border-color:var(--edge)}
+#playDemo,#backSlides{padding:9px 13px}
+#pitch .line{font-size:12px;margin-top:9px}
+#pitch .line a:hover{color:var(--cyan)}
+#pitch.is-full{position:fixed;inset:0;z-index:50;background:#040711;width:100%;height:100vh;height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px;overflow:auto}
+#pitch.is-full .screen{width:min(100%,calc(177.7778vh - 157px));width:min(100%,calc(177.7778dvh - 157px));flex:none;border:0;border-radius:0}
+#pitch.is-full .bar{width:min(100%,740px);flex:none}
+#pitch.is-full .line{display:none}
+html:has(#pitch.is-full){overflow:hidden}
+@media(min-width:851px) and (max-width:1030px){
+ #pitch .paging button,#full,#playDemo,#backSlides{padding-inline:8px;font-size:13px}
+ #pitch .bar,#pitch .tools,#pitch .paging{gap:5px}
+ #pitch .paging #pageNo{min-width:43px;font-size:14px}
+}
+@media(max-width:579px){
+ #pitch .paging,#pitch .tools{width:100%;justify-content:space-between}
+ #pitch .paging button,#pitch .tools button{flex:1}
+ #pitch .tools #playDemo,#pitch .tools #backSlides{flex:2}
+ #pitch .tools button,#pitch .paging button{padding-inline:5px;font-size:13px}
+ #pitch .bar{margin-top:10px}
+ #pitch.is-full .screen{width:min(100%,calc(177.7778vh - 238px));width:min(100%,calc(177.7778dvh - 238px))}
+}
+@media(max-height:480px) and (orientation:landscape){
+ #pitch.is-full {padding:4px}
+ #pitch.is-full .screen{width:min(100%,calc(177.7778vh - 95px));width:min(100%,calc(177.7778dvh - 95px))}
+ #pitch.is-full .bar{margin-top:5px;gap:5px;justify-content:center}
+ #pitch.is-full .tools,#pitch.is-full .paging{width:auto;gap:5px}
+ #pitch.is-full .bar button{font-size:12px;min-height:35px;padding:6px;flex:none}
+ #pitch.is-full .bar svg{display:none}
+}
 .line{font-size:13px;color:var(--low);margin-top:8px;gap:8px}
 .side h2{font-size:clamp(21px,2vw,28px);margin-bottom:12px}
 .side>a{display:grid;grid-template-columns:30px minmax(0,1fr) 20px;gap:10px;border-top:1px solid var(--line);padding:15px 0}
@@ -54,10 +100,25 @@ footer{border-top:1px solid var(--line);padding:24px 0 36px;margin-top:28px}
 <header><a class="mark" href="index.html"><img src="assets/mark.svg" width="27" height="27" alt="">AdNet <span>AI</span></a><nav><a href="proposal.html">机制提案</a><a href="talk.html">演讲稿</a><a href="delivery.html">交付页 ↗</a></nav></header>
 <main>
 <div class="heading"><div><div class="eyebrow">BITTENSOR　 /　 BUILD A SUBNET</div><h1>广告共创与分发子网</h1></div>
-<div class="actions"><a class="primary" href="deck/AdNet-AI.pptx" download>下载路演 PPTX ↓</a><a class="secondary" href="deck/AdNet-AI.pdf" target="_blank" rel="noopener">放映 PDF ↗</a></div></div>
+<div class="actions"><a class="primary" href="deck/AdNet-Demo.pptx" download>下载演示 PPTX ↓</a><a class="secondary" href="deck/AdNet-AI.pptx">原路演稿 ↗</a></div></div>
 <section class="feature">
-<div><video controls playsinline muted preload="metadata" poster="assets/orbit.webp" src="deck/AdNet-AI.mp4" aria-label="60 秒无声实机演示，含共创评审、分发复算和分奖"></video>
-<div class="line"><span>60 秒实机演示 · 静音 · 模拟数据</span><a href="deck/AdNet-AI.mp4" download>保存录屏 ↓</a></div></div>
+<div id="pitch" role="region" aria-label="六页演示文稿" aria-roledescription="幻灯片放映器">
+<div class="screen">
+<img id="slide" src="assets/pitch-1.webp" width="1600" height="900" alt="第 1 页 · 广告共创与分发子网" fetchpriority="high" draggable="false">
+<video hidden controls playsinline muted preload="metadata" poster="assets/orbit.webp" src="deck/AdNet-AI.mp4" aria-label="60 秒无声实机演示，含共创评审、分发复算和分奖"></video>
+</div>
+<div class="bar">
+<div class="paging">
+<button id="prevSlide" type="button" aria-label="上一页" title="上一页（←）" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>上一页</button>
+<span id="pageNo" aria-live="polite" aria-atomic="true">01 / 06</span>
+<button id="nextSlide" type="button" aria-label="下一页" title="下一页（→）">下一页<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+</div>
+<div class="tools">
+<button id="playDemo" type="button" class="primary"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 4v16l13-8Z"/></svg>播放 60 秒 Demo</button>
+<button id="backSlides" type="button" class="primary" hidden>↩ 返回幻灯片</button>
+<button id="full" type="button" title="全屏放映（F）" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg><span>全屏</span></button>
+</div></div>
+<div class="line"><span id="pitchHint">用 ← → 键或左右滑动翻页，按 F 全屏</span><a href="deck/AdNet-AI.mp4" download>保存录屏 ↓</a></div></div>
 <div class="side"><h2>一条广告，三次判断</h2>
 <a href="index.html#creative"><b>01</b><div><strong>哪一版能试投？</strong><small>看改稿从 61.1 分提高到 91 分，撤回授权再试。</small></div><b>↗</b></a>
 <a href="index.html#distribution"><b>02</b><div><strong>谁的模型选得准？</strong><small>切换场景，看推荐变化。制造复算冲突，观察权重冻结。</small></div><b>↗</b></a>
@@ -92,6 +153,84 @@ footer{border-top:1px solid var(--line);padding:24px 0 36px;margin-top:28px}
 <footer><span>AdNet AI　/　tothink-tik　+　JamieX35</span><span>子网原型 · 未上链 · 无真实支付</span></footer>
 <script>
 const $=id=>document.getElementById(id);
+(()=>{
+ const root=$('pitch'),slide=$('slide'),video=root.querySelector('video'),full=$('full'),hint=$('pitchHint');
+ const play=$('playDemo'),back=$('backSlides'),prev=$('prevSlide'),next=$('nextSlide');
+ const help=hint.textContent,src=n=>'assets/pitch-'+n+'.webp';
+ let page=1,start=null,lastSwipe=0;
+ const ahead=new Image();
+ function turn(n){
+   const target=Math.max(1,Math.min(6,n));
+   if(!video.hidden)video.pause();
+   video.hidden=back.hidden=true;slide.hidden=play.hidden=false;
+   page=target;
+   slide.src=src(page);
+   const numbered='第 '+page+' 页';
+   const film=page===2;
+   slide.alt=numbered+' · '+(film?'点击播放 60 秒实机演示':'广告共创与分发子网');
+   if(film){
+     slide.setAttribute('role','button');slide.tabIndex=0;
+     slide.title='点击播放 60 秒 Demo';
+   }else{
+     slide.removeAttribute('role');slide.removeAttribute('tabindex');slide.removeAttribute('title');
+   }
+   hint.textContent=film?'点击画面播放完整 Demo · 60 秒 · 静音 · 模拟数据':help;
+   $('pageNo').textContent='0'+page+' / 06';
+   prev.disabled=page===1;next.disabled=page===6;
+   if(page<6)ahead.src=src(page+1);
+ }
+ function watch(){
+   slide.hidden=play.hidden=true;video.hidden=back.hidden=false;
+   hint.textContent='60 秒实机演示 · 静音 · 模拟数据 · 返回后保留当前页';
+   video.currentTime=0;
+   video.play().catch(()=>{if(!video.hidden)hint.textContent='请用播放器的播放键继续，或保存录屏。'});
+ }
+ play.onclick=watch;
+ back.onclick=()=>{turn(page);play.focus({preventScroll:true});};
+ prev.onclick=()=>turn(page-1);
+ next.onclick=()=>turn(page+1);
+ slide.onclick=()=>{if(page===2&&Date.now()-lastSwipe>300)watch();};
+ slide.addEventListener('keydown',e=>{
+   if(page===2&&(e.key==='Enter'||e.key===' ')){e.preventDefault();watch();}
+ });
+ slide.addEventListener('touchstart',e=>{start=e.touches.length===1?e.touches[0]:null;},{passive:true});
+ slide.addEventListener('touchcancel',()=>{start=null;});
+ slide.addEventListener('touchend',e=>{
+   if(!start||!e.changedTouches.length)return;
+   const end=e.changedTouches[0],dx=end.clientX-start.clientX,dy=end.clientY-start.clientY;
+   start=null;
+   if(Math.abs(dx)>42&&Math.abs(dx)>1.5*Math.abs(dy)){
+     lastSwipe=Date.now();turn(page+(dx<0?1:-1));
+   }
+ },{passive:true});
+ function expand(on){
+   root.classList.toggle('is-full',on);
+   full.setAttribute('aria-pressed',String(on));
+   full.querySelector('span').textContent=on?'退出全屏':'全屏';
+ }
+ async function toggleFull(){
+   if(document.fullscreenElement===root){await document.exitFullscreen();return;}
+   if(root.classList.contains('is-full')){expand(false);return;}
+   if(root.requestFullscreen){
+     try{await root.requestFullscreen();return;}catch{ /* Embedded view or restricted browser. */ }
+   }
+   expand(true);
+ }
+ full.onclick=toggleFull;
+ document.addEventListener('fullscreenchange',()=>expand(document.fullscreenElement===root));
+ document.addEventListener('keydown',e=>{
+   if(e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey||e.target.closest?.('input,textarea,select,[contenteditable],#compare'))return;
+   const expanded=root.classList.contains('is-full');
+   if(!expanded&&root.getBoundingClientRect().bottom<=0)return;
+   if(e.key==='Escape'&&expanded&&!document.fullscreenElement){e.preventDefault();expand(false);return;}
+   if(e.key==='Escape'&&!video.hidden){e.preventDefault();turn(page);return;}
+   if(e.key.toLowerCase()==='f'&&!e.repeat){e.preventDefault();toggleFull();return;}
+   if(!video.hidden)return;
+   if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();turn(page+1);}
+   if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();turn(page-1);}
+ });
+ ahead.src=src(2);
+})();
 const params=[['相关性',30,92],['预测效果',30,88],['创意质量',25,90],['合规安全',15,96]];
 $('form').innerHTML=params.map(([title,w,v],i)=>`<label class="knob">${title} · ${w}%<input aria-label="${title}" type="range" min="0" max="100" value="${v}" id="v${i}"><output id="out${i}">${v}</output></label>`).join('');
 function split(pool,group,power){
